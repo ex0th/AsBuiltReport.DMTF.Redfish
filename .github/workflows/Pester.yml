@@ -1,0 +1,95 @@
+name: Pester Tests
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+      - master
+  pull_request:
+    branches:
+      - main
+      - dev
+      - master
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Pester Tests - ${{ matrix.os }} - ${{ matrix.shell }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        shell: [pwsh]
+        include:
+          - os: windows-latest
+            shell: powershell
+        exclude:
+          - os: ubuntu-latest
+            shell: powershell
+          - os: macos-latest
+            shell: powershell
+
+    # A step's 'shell' does not accept matrix expressions; the job's default shell does.
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up PowerShell Gallery
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+
+      - name: Install Pester
+        run: |
+          # Pester 6 changes defaults the tests rely on, so stay on 5.x. Windows ships Pester 3.4 signed by a different publisher.
+          # Resolve an exact version first: older PowerShellGet releases do not reliably install a version range.
+          $Pester = Find-Module -Name Pester -Repository PSGallery -AllVersions | Where-Object { [Version]$_.Version -ge [Version]'5.0.0' -and [Version]$_.Version -lt [Version]'6.0.0' } | Sort-Object -Property { [Version]$_.Version } -Descending | Select-Object -First 1
+          Install-Module -Name Pester -RequiredVersion $Pester.Version -Repository PSGallery -Force -AllowClobber -SkipPublisherCheck -Scope CurrentUser -ErrorAction Stop
+
+      - name: Install PScribo
+        run: |
+          Install-Module -Name PScribo -MinimumVersion 0.11.1 -Repository PSGallery -Force -AllowClobber -Scope CurrentUser
+
+      - name: Install PSScriptAnalyzer
+        run: |
+          Install-Module -Name PSScriptAnalyzer -MinimumVersion 1.0.0 -Repository PSGallery -Force -AllowClobber -Scope CurrentUser
+
+      - name: Install AsBuiltReport.Core
+        run: |
+          # Keep in step with RequiredModules in the module manifest
+          Install-Module -Name AsBuiltReport.Core -MinimumVersion 1.6.5 -Repository PSGallery -Force -AllowClobber -Scope CurrentUser
+
+      - name: Run Pester Tests
+        run: |
+          $CodeCoverageParam = @{}
+          $OutputFormatParam = @{ OutputFormat = 'NUnitXml' }
+
+          # Only enable code coverage for Windows + pwsh
+          if ('${{ matrix.os }}' -eq 'windows-latest' -and '${{ matrix.shell }}' -eq 'pwsh') {
+            $CodeCoverageParam = @{ CodeCoverage = $true }
+          }
+
+          .\Tests\Invoke-Tests.ps1 @CodeCoverageParam @OutputFormatParam
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-${{ matrix.os }}-${{ matrix.shell }}
+          path: Tests/testResults.xml
+          retention-days: 30
+
+      - name: Upload code coverage to Codecov
+        if: matrix.os == 'windows-latest' && matrix.shell == 'pwsh'
+        uses: codecov/codecov-action@v5
+        with:
+          files: ./Tests/coverage.xml
+          flags: unit
+          name: codecov-${{ matrix.os }}-${{ matrix.shell }}
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
