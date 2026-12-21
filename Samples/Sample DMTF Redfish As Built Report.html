@@ -1,0 +1,292 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>Sample DMTF Redfish As Built Report</title>
+<style type="text/css">
+html { height: 100%; -webkit-background-size: cover; -moz-background-size: cover; -o-background-size: cover; background-size: cover; background: #e6e6e6; }
+page { background: white; display: block; margin-top: 1rem; margin-left: auto; margin-right: auto; margin-bottom: 1rem; border-style: solid; border-width: 1px; border-color: #c6c6c6; }
+@media print { body, page { margin: 0; box-shadow: 0; } }
+hr { margin-top: 1.0rem; }
+ .portrait { background: white; width: 210mm; display: block; margin-top: 1rem; margin-left: auto; margin-right: auto; margin-bottom: 1rem; position: relative; border-style: solid; border-width: 1px; border-color: #c6c6c6; }
+ .landscape { background: white; width: 297mm; display: block; margin-top: 1rem; margin-left: auto; margin-right: auto; margin-bottom: 1rem; position: relative; border-style: solid; border-width: 1px; border-color: #c6c6c6; }
+ .NOTOCHeading4 { font-family: 'Segoe Ui'; font-size: 1.00rem; text-align: left; font-weight: normal; color: #1f5fd0; }
+ .Info { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; background-color: #dce8fa; }
+ .Heading2 { font-family: 'Segoe Ui'; font-size: 1.17rem; text-align: left; font-weight: normal; color: #012456; }
+ .Normal { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; }
+ .TableDefaultHeading { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #ffffff; background-color: #012456; }
+ .NOTOCHeading7 { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; font-style: italic; color: #4a5b78; }
+ .OK { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; background-color: #d9eedc; }
+ .Critical { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; background-color: #f9d5d0; }
+ .TableDefaultRow { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; }
+ .Header { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #4a5b78; }
+ .Warning { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; background-color: #ffe9a3; }
+ .Heading6 { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #4a5b78; }
+ .Heading1 { font-family: 'Segoe Ui'; font-size: 1.33rem; text-align: left; font-weight: normal; color: #012456; }
+ .Title { font-family: 'Segoe Ui'; font-size: 2.00rem; text-align: left; font-weight: normal; color: #012456; }
+ .Footer { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: right; font-weight: normal; color: #4a5b78; }
+ .Title2 { font-family: 'Segoe Ui'; font-size: 1.50rem; text-align: left; font-weight: normal; color: #1f5fd0; }
+ .Heading4 { font-family: 'Segoe Ui'; font-size: 1.00rem; text-align: left; font-weight: normal; color: #1f5fd0; }
+ .Heading3 { font-family: 'Segoe Ui'; font-size: 1.08rem; text-align: left; font-weight: normal; color: #1f5fd0; }
+ .TableDefaultAltRow { font-family: 'Calibri','Candara','Segoe','Segoe UI','Optima','Arial','Sans-Serif'; font-size: 0.92rem; text-align: left; font-weight: normal; color: #000000; background-color: #d0ddee; }
+ .NOTOCHeading6 { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #4a5b78; }
+ .Caption { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; font-style: italic; color: #4a5b78; }
+ .Heading5 { font-family: 'Segoe Ui'; font-size: 0.92rem; text-align: left; font-weight: normal; color: #4a5b78; }
+ .TOC { font-family: 'Segoe Ui'; font-size: 1.33rem; text-align: left; font-weight: normal; color: #012456; }
+ .Title3 { font-family: 'Segoe Ui'; font-size: 1.00rem; text-align: left; font-weight: normal; color: #4a5b78; }
+ .NOTOCHeading5 { font-family: 'Segoe Ui'; font-size: 0.92rem; text-align: left; font-weight: normal; color: #4a5b78; }
+ table.tabledefault { padding: 0.08rem 0.17rem 0.13rem 0.17rem; border-style: solid; border-width: 0.02rem; border-color: #c5d2e6; border-collapse: collapse; }
+ table.tabledefault th { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #ffffff; background-color: #012456; padding: 0.08rem 0.17rem 0.13rem 0.17rem; border-style: solid; border-width: 0.02rem; border-color: #c5d2e6; border-collapse: collapse; }
+ table.tabledefault td { padding: 0.08rem 0.17rem 0.13rem 0.17rem; border-style: solid; border-width: 0.02rem; border-color: #c5d2e6; border-collapse: collapse; }
+ table.tabledefault tr:nth-child(odd) { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; padding: 0.08rem 0.17rem 0.13rem 0.17rem; border-style: solid; border-width: 0.02rem; border-color: #c5d2e6; border-collapse: collapse; }
+ table.tabledefault tr:nth-child(even) { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; padding: 0.08rem 0.17rem 0.13rem 0.17rem; border-style: solid; border-width: 0.02rem; border-color: #c5d2e6; border-collapse: collapse; }
+ table.borderless { padding: 0.08rem 0.33rem 0rem 0.33rem; border-style: none; border-collapse: collapse; }
+ table.borderless th { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; padding: 0.08rem 0.33rem 0rem 0.33rem; border-style: none; border-collapse: collapse; }
+ table.borderless td { padding: 0.08rem 0.33rem 0rem 0.33rem; border-style: none; border-collapse: collapse; }
+ table.borderless tr:nth-child(odd) { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; padding: 0.08rem 0.33rem 0rem 0.33rem; border-style: none; border-collapse: collapse; }
+ table.borderless tr:nth-child(even) { font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; padding: 0.08rem 0.33rem 0rem 0.33rem; border-style: none; border-collapse: collapse; }
+</style></head><body>
+<div class="portrait"><div class="Normal" style="padding-top: 5.92rem; padding-left: 5.92rem; padding-bottom: 5.92rem; padding-right: 5.92rem;">
+
+<div style="min-height: 247mm" ><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><div class="Title">Server Hardware As Built Report</div><br /><div class="Title2">Contoso</div><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="borderless"><tbody>
+<tr><th>Author:</th><td>Test</td></tr>
+<tr><th>Date:</th><td>Tuesday, 22 December 2026</td></tr>
+<tr><th>Version:</th><td>1.0</td></tr>
+</tbody></table>
+<br /></div>
+</div></div></div><div class="portrait"><div class="Normal" style="padding-top: 5.92rem; padding-left: 5.92rem; padding-bottom: 5.92rem; padding-right: 5.92rem;">
+<div style="min-height: 247mm" ><div><div class="Header">Server Hardware As Built Report - v1.0</div><br /></div><h1 class="TOC">Table of Contents</h1><table>
+<tr><td>1</td><td><a href="#58982bbb-6a47-4a7a-afdd-e39a7e854380" style="text-decoration: none;">HPE-iLO5</a></td></tr>
+<tr><td>1.1</td><td>&nbsp;&nbsp;&nbsp;<a href="#9f0d06fe-d476-4eb1-b609-e7e6481c7e53" style="text-decoration: none;">System Overview</a></td></tr>
+<tr><td>1.2</td><td>&nbsp;&nbsp;&nbsp;<a href="#d777b9e7-fcdf-4d15-b2b2-6594cf30ddab" style="text-decoration: none;">Management Controller</a></td></tr>
+<tr><td>1.2.1</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#331e5072-5a73-44d5-8e3e-bd3fe1436b0f" style="text-decoration: none;">Management Network</a></td></tr>
+<tr><td>1.2.2</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#21a53a45-b039-4bfe-9c7b-4608d45987c3" style="text-decoration: none;">Network Services</a></td></tr>
+<tr><td>1.2.3</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#ec8434c0-b06a-44a9-8686-5407421425c0" style="text-decoration: none;">Licenses</a></td></tr>
+<tr><td>1.3</td><td>&nbsp;&nbsp;&nbsp;<a href="#98c89db3-bc54-4a18-9e10-eee71b01b8cc" style="text-decoration: none;">Processors</a></td></tr>
+<tr><td>1.4</td><td>&nbsp;&nbsp;&nbsp;<a href="#244397b3-32b1-44bb-88b2-3c564ae5e546" style="text-decoration: none;">Memory</a></td></tr>
+<tr><td>1.5</td><td>&nbsp;&nbsp;&nbsp;<a href="#4cd21b3b-0f18-47dd-9050-bbc420291ee8" style="text-decoration: none;">Storage</a></td></tr>
+<tr><td>1.5.1</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#3712fbde-9d9c-4c9c-b37d-8a90cdbd82e1" style="text-decoration: none;">Storage Controllers</a></td></tr>
+<tr><td>1.5.2</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#3af4fcc8-ee6b-42de-80ae-4d491944a629" style="text-decoration: none;">Physical Drives</a></td></tr>
+<tr><td>1.5.3</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#c33fd1c3-fe10-454f-a3d1-c99e2f496755" style="text-decoration: none;">Volumes</a></td></tr>
+<tr><td>1.6</td><td>&nbsp;&nbsp;&nbsp;<a href="#9a394bca-ad05-45e8-a2e0-3b5149fa1d14" style="text-decoration: none;">Network Adapters</a></td></tr>
+<tr><td>1.6.1</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#b05e4c55-5a66-40ff-a287-db7fff72cb2c" style="text-decoration: none;">Adapters</a></td></tr>
+<tr><td>1.6.2</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#cb109cdd-cbb7-4b07-8318-4b8f65f7cc6a" style="text-decoration: none;">Ports</a></td></tr>
+<tr><td>1.7</td><td>&nbsp;&nbsp;&nbsp;<a href="#64b3894d-65f2-4e28-822e-2e27a186de37" style="text-decoration: none;">PCIe Devices</a></td></tr>
+<tr><td>1.8</td><td>&nbsp;&nbsp;&nbsp;<a href="#b521d048-9294-4d1a-bd86-7202a32c7b42" style="text-decoration: none;">Power</a></td></tr>
+<tr><td>1.8.1</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#c6c25428-e86e-4d52-9063-df719e5ef667" style="text-decoration: none;">Power Supplies</a></td></tr>
+<tr><td>1.9</td><td>&nbsp;&nbsp;&nbsp;<a href="#37752762-a9fe-4d79-93ef-d5e89ae23a18" style="text-decoration: none;">Cooling</a></td></tr>
+<tr><td>1.9.1</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#7a324866-fd66-4b49-a5ea-5f5a7eb5bae0" style="text-decoration: none;">Fans</a></td></tr>
+<tr><td>1.9.2</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#b0bf2ffd-3d8a-4ef2-b758-4f2f988ca77a" style="text-decoration: none;">Temperatures</a></td></tr>
+<tr><td>1.10</td><td>&nbsp;&nbsp;&nbsp;<a href="#da6cae26-f51e-44b1-8429-5024b4fdd1d5" style="text-decoration: none;">Firmware</a></td></tr>
+<tr><td>1.11</td><td>&nbsp;&nbsp;&nbsp;<a href="#dac043d2-3b55-4ae5-8075-d2875c7b1610" style="text-decoration: none;">Hardware Logs</a></td></tr>
+<tr><td>1.11.1</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="#b2ae515d-4335-4078-80cc-f3739eb4e193" style="text-decoration: none;">Critical and Warning Events</a></td></tr>
+<tr><td>1.12</td><td>&nbsp;&nbsp;&nbsp;<a href="#5b6979f8-5e41-4e06-8506-12e2f70acd0b" style="text-decoration: none;">Health Check Summary</a></td></tr>
+</table>
+</div><div><br /><div class="Footer">Page 2</div></div></div></div><div class="portrait"><div class="Normal" style="padding-top: 5.92rem; padding-left: 5.92rem; padding-bottom: 5.92rem; padding-right: 5.92rem;">
+<div style="min-height: 247mm" ><div><div class="Header">Server Hardware As Built Report - v1.0</div><br /></div><a name="58982bbb-6a47-4a7a-afdd-e39a7e854380"><h1 class="Heading1">1 HPE-iLO5</h1></a><div>The following sections document the hardware of the server HPE-iLO5. The data was read from the management controller HPE-iLO5 through the Redfish API.</div><br /><a name="9f0d06fe-d476-4eb1-b609-e7e6481c7e53"><h2 class="Heading2">1.1 System Overview</h2></a><div>The following table summarises the server HPE-iLO5.</div><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:40%; min-width:40%; width:40%" /><col style="max-width:60%; min-width:60%; width:60%" /></colgroup>
+<tbody>
+<tr><th>Host Name</th><td>--</td></tr>
+<tr><th>Manufacturer</th><td>HPE</td></tr>
+<tr><th>Model</th><td>ProLiant DL380 Gen10</td></tr>
+<tr><th>Serial Number</th><td>DUMMY-SerialNumber-1</td></tr>
+<tr><th>Product ID / SKU</th><td>DUMMY-SKU-1</td></tr>
+<tr><th>Asset Tag</th><td>--</td></tr>
+<tr><th>UUID</th><td>550e8400-e29b-41d4-a716-000000000003</td></tr>
+<tr><th>Processors</th><td>2 x Intel(R) Xeon(R) Gold 6138 CPU @ 2.00GHz</td></tr>
+<tr><th>Memory</th><td>512 GiB</td></tr>
+<tr><th>BIOS Version</th><td>U30 v3.30 (07/31/2024)</td></tr>
+<tr><th>Boot Mode</th><td>UEFI</td></tr>
+<tr><th>Secure Boot</th><td style="font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; background-color: #ffe9a3;">Disabled</td></tr>
+<tr><th>TPM</th><td>--</td></tr>
+<tr><th>Power State</th><td>On</td></tr>
+<tr><th>Health</th><td>OK</td></tr>
+</tbody></table>
+<div class="Caption">Table 1 - System Overview - HPE-iLO5</div><br /></div>
+<div><span style="font-weight: bold; text-decoration: underline;">Health Check:</span></div><br /><div>Secure Boot is disabled. Enable Secure Boot if the operating system supports it.</div><br /><a name="d777b9e7-fcdf-4d15-b2b2-6594cf30ddab"><h2 class="Heading2">1.2 Management Controller</h2></a><div>The following tables document the management controller of HPE-iLO5.</div><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:40%; min-width:40%; width:40%" /><col style="max-width:60%; min-width:60%; width:60%" /></colgroup>
+<tbody>
+<tr><th>Address</th><td>HPE-iLO5</td></tr>
+<tr><th>Host Name</th><td>DUMMY-HostName</td></tr>
+<tr><th>Model</th><td>iLO 5</td></tr>
+<tr><th>Firmware Version</th><td>iLO 5 v3.08</td></tr>
+<tr><th>Redfish Version</th><td>1.20.0</td></tr>
+<tr><th>NTP Servers</th><td>192.0.2.1</td></tr>
+<tr><th>Status</th><td>OK</td></tr>
+</tbody></table>
+<div class="Caption">Table 2 - Management Controller - HPE-iLO5</div><br /></div>
+<a name="331e5072-5a73-44d5-8e3e-bd3fe1436b0f"><h3 class="Heading3">1.2.1 Management Network</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:16%; min-width:16%; width:16%" /><col style="max-width:15%; min-width:15%; width:15%" /><col style="max-width:13%; min-width:13%; width:13%" /><col style="max-width:13%; min-width:13%; width:13%" /><col style="max-width:13%; min-width:13%; width:13%" /><col style="max-width:9%; min-width:9%; width:9%" /><col style="max-width:7%; min-width:7%; width:7%" /><col style="max-width:14%; min-width:14%; width:14%" /></colgroup>
+<thead><tr><th>Interface</th><th>MAC Address</th><th>IPv4 Address</th><th>Subnet Mask</th><th>Gateway</th><th>Origin</th><th>VLAN</th><th>DNS Servers</th></tr></thead><tbody>
+<tr><td>Manager Dedicated Network Interface</td><td>00:1B:44:AA:00:04</td><td>192.0.2.1</td><td>192.0.2.1</td><td>192.0.2.1</td><td>Static</td><td>--</td><td>--</td></tr>
+</tbody></table>
+<div class="Caption">Table 3 - Management Network - HPE-iLO5</div><br /></div>
+<a name="21a53a45-b039-4bfe-9c7b-4608d45987c3"><h3 class="Heading3">1.2.2 Network Services</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:40%; min-width:40%; width:40%" /><col style="max-width:30%; min-width:30%; width:30%" /><col style="max-width:30%; min-width:30%; width:30%" /></colgroup>
+<thead><tr><th>Service</th><th>Enabled</th><th>Port</th></tr></thead><tbody>
+<tr><td>HTTP</td><td>Yes</td><td>80</td></tr>
+<tr><td>HTTPS</td><td>Yes</td><td>443</td></tr>
+<tr><td>SSH</td><td>Yes</td><td>22</td></tr>
+<tr><td>IPMI</td><td>No</td><td>623</td></tr>
+<tr><td>SNMP</td><td>Yes</td><td>161</td></tr>
+<tr><td>KVMIP</td><td>Yes</td><td>17990</td></tr>
+<tr><td>VirtualMedia</td><td>Yes</td><td>17988</td></tr>
+<tr><td>SSDP</td><td>Yes</td><td>1900</td></tr>
+</tbody></table>
+<div class="Caption">Table 4 - Network Services - HPE-iLO5</div><br /></div>
+<a name="ec8434c0-b06a-44a9-8686-5407421425c0"><h3 class="Heading3">1.2.3 Licenses</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:60%; min-width:60%; width:60%" /><col style="max-width:20%; min-width:20%; width:20%" /><col style="max-width:20%; min-width:20%; width:20%" /></colgroup>
+<thead><tr><th>License</th><th>Type</th><th>Expiration</th></tr></thead><tbody>
+<tr><td>iLO Advanced</td><td>Perpetual</td><td>--</td></tr>
+</tbody></table>
+<div class="Caption">Table 5 - Licenses - HPE-iLO5</div><br /></div>
+<a name="98c89db3-bc54-4a18-9e10-eee71b01b8cc"><h2 class="Heading2">1.3 Processors</h2></a><div>The following table lists the processors of HPE-iLO5.</div><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:15%; min-width:15%; width:15%" /><col style="max-width:9%; min-width:9%; width:9%" /><col style="max-width:38%; min-width:38%; width:38%" /><col style="max-width:9%; min-width:9%; width:9%" /><col style="max-width:9%; min-width:9%; width:9%" /><col style="max-width:10%; min-width:10%; width:10%" /><col style="max-width:10%; min-width:10%; width:10%" /></colgroup>
+<thead><tr><th>Socket</th><th>Type</th><th>Model</th><th>Cores</th><th>Threads</th><th>Max. MHz</th><th>Status</th></tr></thead><tbody>
+<tr><td>Proc 1</td><td>CPU</td><td>Intel(R) Xeon(R) Gold 6138 CPU @ 2.00GHz</td><td>20</td><td>40</td><td>4000</td><td>OK</td></tr>
+<tr><td>Proc 2</td><td>CPU</td><td>Intel(R) Xeon(R) Gold 6138 CPU @ 2.00GHz</td><td>20</td><td>40</td><td>4000</td><td>OK</td></tr>
+</tbody></table>
+<div class="Caption">Table 6 - Processors - HPE-iLO5</div><br /></div>
+<a name="244397b3-32b1-44bb-88b2-3c564ae5e546"><h2 class="Heading2">1.4 Memory</h2></a><div>HPE-iLO5 has 16 memory modules in 24 slots with 512 GiB in total.</div><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:15%; min-width:15%; width:15%" /><col style="max-width:9%; min-width:9%; width:9%" /><col style="max-width:13%; min-width:13%; width:13%" /><col style="max-width:9%; min-width:9%; width:9%" /><col style="max-width:14%; min-width:14%; width:14%" /><col style="max-width:17%; min-width:17%; width:17%" /><col style="max-width:14%; min-width:14%; width:14%" /><col style="max-width:9%; min-width:9%; width:9%" /></colgroup>
+<thead><tr><th>Slot</th><th>Capacity</th><th>Type</th><th>MHz</th><th>Manufacturer</th><th>Part Number</th><th>Serial Number</th><th>Status</th></tr></thead><tbody>
+<tr><td>PROC 1 DIMM 3</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>36ASF4G72PZ-2G6D1</td><td>DUMMY-SerialNumber-16</td><td>OK</td></tr>
+<tr><td>PROC 1 DIMM 4</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>M393A4K40CB2-CTD</td><td>DUMMY-SerialNumber-20</td><td>OK</td></tr>
+<tr><td>PROC 1 DIMM 5</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>36ASF4G72PZ-2G6D1</td><td>DUMMY-SerialNumber-24</td><td>OK</td></tr>
+<tr><td>PROC 1 DIMM 6</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>M393A4K40CB2-CTD</td><td>DUMMY-SerialNumber-23</td><td>OK</td></tr>
+<tr><td>PROC 1 DIMM 7</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>M393A4K40CB2-CTD</td><td>DUMMY-SerialNumber-13</td><td>OK</td></tr>
+<tr><td>PROC 1 DIMM 8</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>36ASF4G72PZ-2G6D1</td><td>DUMMY-SerialNumber-22</td><td>OK</td></tr>
+<tr><td>PROC 1 DIMM 9</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>M393A4K40CB2-CTD</td><td>DUMMY-SerialNumber-12</td><td>OK</td></tr>
+<tr><td>PROC 1 DIMM 10</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>36ASF4G72PZ-2G6D1</td><td>DUMMY-SerialNumber-21</td><td>OK</td></tr>
+<tr><td>PROC 2 DIMM 3</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>36ASF4G72PZ-2G6D1</td><td>DUMMY-SerialNumber-11</td><td>OK</td></tr>
+<tr><td>PROC 2 DIMM 4</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>M393A4K40CB2-CTD</td><td>DUMMY-SerialNumber-17</td><td>OK</td></tr>
+<tr><td>PROC 2 DIMM 5</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>36ASF4G72PZ-2G6D1</td><td>DUMMY-SerialNumber-15</td><td>OK</td></tr>
+<tr><td>PROC 2 DIMM 6</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>M393A4K40CB2-CTD</td><td>DUMMY-SerialNumber-25</td><td>OK</td></tr>
+<tr><td>PROC 2 DIMM 7</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>M393A4K40CB2-CTD</td><td>DUMMY-SerialNumber-14</td><td>OK</td></tr>
+<tr><td>PROC 2 DIMM 8</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>36ASF4G72PZ-2G6D1</td><td>DUMMY-SerialNumber-18</td><td>OK</td></tr>
+<tr><td>PROC 2 DIMM 9</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>M393A4K40CB2-CTD</td><td>DUMMY-SerialNumber-19</td><td>OK</td></tr>
+<tr><td>PROC 2 DIMM 10</td><td>32 GiB</td><td>DDR4 RDIMM</td><td>2666</td><td>HPE</td><td>36ASF4G72PZ-2G6D1</td><td>DUMMY-SerialNumber-9</td><td>OK</td></tr>
+</tbody></table>
+<div class="Caption">Table 7 - Memory - HPE-iLO5</div><br /></div>
+<a name="4cd21b3b-0f18-47dd-9050-bbc420291ee8"><h2 class="Heading2">1.5 Storage</h2></a><div>The following tables document the local storage of HPE-iLO5.</div><br /><a name="3712fbde-9d9c-4c9c-b37d-8a90cdbd82e1"><h3 class="Heading3">1.5.1 Storage Controllers</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:27%; min-width:27%; width:27%" /><col style="max-width:16%; min-width:16%; width:16%" /><col style="max-width:13%; min-width:13%; width:13%" /><col style="max-width:10%; min-width:10%; width:10%" /><col style="max-width:14%; min-width:14%; width:14%" /><col style="max-width:8%; min-width:8%; width:8%" /><col style="max-width:12%; min-width:12%; width:12%" /></colgroup>
+<thead><tr><th>Controller</th><th>Location</th><th>Firmware</th><th>Cache</th><th>Serial Number</th><th>Drives</th><th>Status</th></tr></thead><tbody>
+<tr><td>HPE Smart Array P408i-a SR Gen10</td><td>Slot 0</td><td>1.04</td><td>2048 MiB</td><td>DUMMY-SerialNumber-6</td><td>4</td><td>OK</td></tr>
+</tbody></table>
+<div class="Caption">Table 8 - Storage Controllers - HPE-iLO5</div><br /></div>
+<a name="3af4fcc8-ee6b-42de-80ae-4d491944a629"><h3 class="Heading3">1.5.2 Physical Drives</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:14%; min-width:14%; width:14%" /><col style="max-width:24%; min-width:24%; width:24%" /><col style="max-width:10%; min-width:10%; width:10%" /><col style="max-width:11%; min-width:11%; width:11%" /><col style="max-width:10%; min-width:10%; width:10%" /><col style="max-width:15%; min-width:15%; width:15%" /><col style="max-width:8%; min-width:8%; width:8%" /><col style="max-width:8%; min-width:8%; width:8%" /></colgroup>
+<thead><tr><th>Bay</th><th>Model</th><th>Capacity</th><th>Media</th><th>Firmware</th><th>Serial Number</th><th>Life Left</th><th>Status</th></tr></thead><tbody>
+<tr><td>1I:3:4</td><td>VK000240GWCFD</td><td>240 GB</td><td>SATA SSD</td><td>HPG3</td><td>DUMMY-SerialNumber-27</td><td>--</td><td>OK</td></tr>
+<tr><td>1I:3:3</td><td>VK000240GWCFD</td><td>240 GB</td><td>SATA SSD</td><td>HPG3</td><td>DUMMY-SerialNumber-30</td><td>--</td><td>OK</td></tr>
+<tr><td>1I:3:2</td><td>VK001920GWCFH</td><td>1.92 TB</td><td>SATA SSD</td><td>HPG3</td><td>DUMMY-SerialNumber-29</td><td>--</td><td>OK</td></tr>
+<tr><td>1I:3:1</td><td>VK001920GWCFH</td><td>1.92 TB</td><td>SATA SSD</td><td>HPG3</td><td>DUMMY-SerialNumber-28</td><td>--</td><td>OK</td></tr>
+</tbody></table>
+<div class="Caption">Table 9 - Physical Drives - HPE-iLO5</div><br /></div>
+<a name="c33fd1c3-fe10-454f-a3d1-c99e2f496755"><h3 class="Heading3">1.5.3 Volumes</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:26%; min-width:26%; width:26%" /><col style="max-width:12%; min-width:12%; width:12%" /><col style="max-width:12%; min-width:12%; width:12%" /><col style="max-width:38%; min-width:38%; width:38%" /><col style="max-width:12%; min-width:12%; width:12%" /></colgroup>
+<thead><tr><th>Volume</th><th>RAID</th><th>Capacity</th><th>Drives</th><th>Status</th></tr></thead><tbody>
+<tr><td>DUMMY-LogicalDriveName</td><td>RAID 1</td><td>240 GB</td><td>1I:3:4, 1I:3:3</td><td>OK</td></tr>
+<tr><td>DUMMY-LogicalDriveName</td><td>RAID 1</td><td>1.92 TB</td><td>1I:3:2, 1I:3:1</td><td>OK</td></tr>
+</tbody></table>
+<div class="Caption">Table 10 - Volumes - HPE-iLO5</div><br /></div>
+<a name="9a394bca-ad05-45e8-a2e0-3b5149fa1d14"><h2 class="Heading2">1.6 Network Adapters</h2></a><div>The following tables document the network adapters of HPE-iLO5.</div><br /><a name="b05e4c55-5a66-40ff-a287-db7fff72cb2c"><h3 class="Heading3">1.6.1 Adapters</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:38%; min-width:38%; width:38%" /><col style="max-width:18%; min-width:18%; width:18%" /><col style="max-width:14%; min-width:14%; width:14%" /><col style="max-width:14%; min-width:14%; width:14%" /><col style="max-width:7%; min-width:7%; width:7%" /><col style="max-width:9%; min-width:9%; width:9%" /></colgroup>
+<thead><tr><th>Adapter</th><th>Location</th><th>Firmware</th><th>Serial Number</th><th>Ports</th><th>Status</th></tr></thead><tbody>
+<tr><td>HPE Eth 10Gb 2p 562T Adptr</td><td>PCI-E Slot 1</td><td>10.55.3</td><td>DUMMY-SerialNumber-8</td><td>2</td><td>--</td></tr>
+<tr><td>HPE Eth 10/25Gb 2p DUMMY-ID-27 Adptr</td><td>Embedded ALOM</td><td>14.32.1010</td><td>DUMMY-SerialNumber-7</td><td>2</td><td>--</td></tr>
+<tr><td>HPE Ethernet 1Gb 4-port 331i Adapter - NIC</td><td>Embedded LOM</td><td>20.30.41</td><td>DUMMY-SerialNumber-5</td><td>4</td><td>--</td></tr>
+</tbody></table>
+<div class="Caption">Table 11 - Adapters - HPE-iLO5</div><br /></div>
+<a name="cb109cdd-cbb7-4b07-8318-4b8f65f7cc6a"><h3 class="Heading3">1.6.2 Ports</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:18%; min-width:18%; width:18%" /><col style="max-width:7%; min-width:7%; width:7%" /><col style="max-width:19%; min-width:19%; width:19%" /><col style="max-width:8%; min-width:8%; width:8%" /><col style="max-width:12%; min-width:12%; width:12%" /><col style="max-width:18%; min-width:18%; width:18%" /><col style="max-width:18%; min-width:18%; width:18%" /></colgroup>
+<thead><tr><th>Location</th><th>Port</th><th>MAC Address / WWN</th><th>Link</th><th>Speed</th><th>Switch (LLDP)</th><th>Switch Port</th></tr></thead><tbody>
+<tr><td>PCI-E Slot 1</td><td>1</td><td>00:1B:44:AA:00:03</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+<tr><td>PCI-E Slot 1</td><td>2</td><td>00:1B:44:AA:00:0A</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+<tr><td>Embedded ALOM</td><td>1</td><td>00:1B:44:AA:00:02</td><td>Up</td><td>25 Gbit/s</td><td>00:1B:44:AA:00:0C</td><td>00:1B:44:AA:BB:CC</td></tr>
+<tr><td>Embedded ALOM</td><td>2</td><td>00:1B:44:AA:00:06</td><td>Up</td><td>25 Gbit/s</td><td>00:1B:44:AA:00:0E</td><td>00:1B:44:AA:BB:CC</td></tr>
+<tr><td>Embedded LOM</td><td>1</td><td>00:1B:44:AA:00:01</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+<tr><td>Embedded LOM</td><td>2</td><td>00:1B:44:AA:00:07</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+<tr><td>Embedded LOM</td><td>3</td><td>00:1B:44:AA:00:08</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+<tr><td>Embedded LOM</td><td>4</td><td>00:1B:44:AA:00:09</td><td>--</td><td>--</td><td>--</td><td>--</td></tr>
+</tbody></table>
+<div class="Caption">Table 12 - Ports - HPE-iLO5</div><br /></div>
+<a name="64b3894d-65f2-4e28-822e-2e27a186de37"><h2 class="Heading2">1.7 PCIe Devices</h2></a><div>The following table lists the PCIe devices of HPE-iLO5.</div><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:36%; min-width:36%; width:36%" /><col style="max-width:14%; min-width:14%; width:14%" /><col style="max-width:18%; min-width:18%; width:18%" /><col style="max-width:18%; min-width:18%; width:18%" /><col style="max-width:14%; min-width:14%; width:14%" /></colgroup>
+<thead><tr><th>Device</th><th>Slot</th><th>Manufacturer</th><th>Model</th><th>Firmware</th></tr></thead><tbody>
+<tr><td>HPE Ethernet 1Gb 4-port 331i Adapter - NIC</td><td>--</td><td>--</td><td>--</td><td>20.30.41</td></tr>
+<tr><td>HPE Eth 10/25Gb 2p DUMMY-ID-27 Adptr</td><td>--</td><td>HPE</td><td>817747-001</td><td>14.32.1010</td></tr>
+<tr><td>HPE Smart Array P408i-a SR Gen10</td><td>--</td><td>--</td><td>804334-001</td><td>1.04</td></tr>
+<tr><td>HPE Eth 10Gb 2p 562T Adptr</td><td>--</td><td>HPE</td><td>817736-001</td><td>10.55.3</td></tr>
+</tbody></table>
+<div class="Caption">Table 13 - PCIe Devices - HPE-iLO5</div><br /></div>
+<a name="b521d048-9294-4d1a-bd86-7202a32c7b42"><h2 class="Heading2">1.8 Power</h2></a><div>The following tables document the power supplies and the power consumption of HPE-iLO5.</div><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:40%; min-width:40%; width:40%" /><col style="max-width:60%; min-width:60%; width:60%" /></colgroup>
+<tbody>
+<tr><th>Redundancy Mode</th><td>Failover</td></tr>
+<tr><th>Redundancy Status</th><td>OK</td></tr>
+<tr><th>Current Consumption</th><td>314 W</td></tr>
+<tr><th>Average Consumption</th><td>313 W</td></tr>
+<tr><th>Maximum Consumption</th><td>318 W</td></tr>
+</tbody></table>
+<div class="Caption">Table 14 - Power - HPE-iLO5</div><br /></div>
+<a name="c6c25428-e86e-4d52-9063-df719e5ef667"><h3 class="Heading3">1.8.1 Power Supplies</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:9%; min-width:9%; width:9%" /><col style="max-width:26%; min-width:26%; width:26%" /><col style="max-width:14%; min-width:14%; width:14%" /><col style="max-width:15%; min-width:15%; width:15%" /><col style="max-width:10%; min-width:10%; width:10%" /><col style="max-width:9%; min-width:9%; width:9%" /><col style="max-width:8%; min-width:8%; width:8%" /><col style="max-width:9%; min-width:9%; width:9%" /></colgroup>
+<thead><tr><th>Name</th><th>Model</th><th>Part Number</th><th>Serial Number</th><th>Firmware</th><th>Capacity</th><th>Output</th><th>Status</th></tr></thead><tbody>
+<tr><td>PSU 1</td><td>LTEON 865414-B21</td><td>866730-001</td><td>DUMMY-SerialNumber-3</td><td>1.00</td><td>800 W</td><td>152 W</td><td>OK</td></tr>
+<tr><td>PSU 2</td><td>LTEON 865414-B21</td><td>866730-001</td><td>DUMMY-SerialNumber-4</td><td>1.00</td><td>800 W</td><td>162 W</td><td>OK</td></tr>
+</tbody></table>
+<div class="Caption">Table 15 - Power Supplies - HPE-iLO5</div><br /></div>
+<a name="37752762-a9fe-4d79-93ef-d5e89ae23a18"><h2 class="Heading2">1.9 Cooling</h2></a><div>The following tables document the fans and temperatures of HPE-iLO5.</div><br /><a name="7a324866-fd66-4b49-a5ea-5f5a7eb5bae0"><h3 class="Heading3">1.9.1 Fans</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:50%; min-width:50%; width:50%" /><col style="max-width:25%; min-width:25%; width:25%" /><col style="max-width:25%; min-width:25%; width:25%" /></colgroup>
+<thead><tr><th>Fan</th><th>Speed</th><th>Status</th></tr></thead><tbody>
+<tr><td>Fan 1</td><td>21 %</td><td>OK</td></tr>
+<tr><td>Fan 2</td><td>21 %</td><td>OK</td></tr>
+<tr><td>Fan 3</td><td>21 %</td><td>OK</td></tr>
+<tr><td>Fan 4</td><td>20 %</td><td>OK</td></tr>
+<tr><td>Fan 5</td><td>20 %</td><td>OK</td></tr>
+<tr><td>Fan 6</td><td>20 %</td><td>OK</td></tr>
+</tbody></table>
+<div class="Caption">Table 16 - Fans - HPE-iLO5</div><br /></div>
+<a name="b0bf2ffd-3d8a-4ef2-b758-4f2f988ca77a"><h3 class="Heading3">1.9.2 Temperatures</h3></a><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:40%; min-width:40%; width:40%" /><col style="max-width:15%; min-width:15%; width:15%" /><col style="max-width:15%; min-width:15%; width:15%" /><col style="max-width:15%; min-width:15%; width:15%" /><col style="max-width:15%; min-width:15%; width:15%" /></colgroup>
+<thead><tr><th>Sensor</th><th>Reading</th><th>Warning At</th><th>Critical At</th><th>Status</th></tr></thead><tbody>
+<tr><td>01-Inlet Ambient</td><td>21 &#176;C</td><td>42 &#176;C</td><td>47 &#176;C</td><td>OK</td></tr>
+<tr><td>02-CPU 1</td><td>40 &#176;C</td><td>70 &#176;C</td><td>--</td><td>OK</td></tr>
+<tr><td>03-CPU 2</td><td>40 &#176;C</td><td>70 &#176;C</td><td>--</td><td>OK</td></tr>
+<tr><td>15-Front Ambient</td><td>27 &#176;C</td><td>70 &#176;C</td><td>--</td><td>OK</td></tr>
+<tr><td>54-P/S 1 Inlet</td><td>30 &#176;C</td><td>--</td><td>--</td><td>OK</td></tr>
+<tr><td>55-P/S 2 Inlet</td><td>37 &#176;C</td><td>--</td><td>--</td><td>OK</td></tr>
+<tr><td>96-CPU 1 PkgTmp</td><td>60 &#176;C</td><td>--</td><td>--</td><td>OK</td></tr>
+<tr><td>97-CPU 2 PkgTmp</td><td>61 &#176;C</td><td>--</td><td>--</td><td>OK</td></tr>
+</tbody></table>
+<div class="Caption">Table 17 - Temperatures - HPE-iLO5</div><br /></div>
+<a name="da6cae26-f51e-44b1-8429-5024b4fdd1d5"><h2 class="Heading2">1.10 Firmware</h2></a><div>The following table lists the installed firmware versions of HPE-iLO5.</div><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:45%; min-width:45%; width:45%" /><col style="max-width:25%; min-width:25%; width:25%" /><col style="max-width:30%; min-width:30%; width:30%" /></colgroup>
+<thead><tr><th>Component</th><th>Location</th><th>Version</th></tr></thead><tbody>
+<tr><td>Drive</td><td>Port=1I:Box=3:Bay=1</td><td>HPG3</td></tr>
+<tr><td>Drive</td><td>Port=1I:Box=3:Bay=2</td><td>HPG3</td></tr>
+<tr><td>Drive</td><td>Port=1I:Box=3:Bay=3</td><td>HPG3</td></tr>
+<tr><td>Drive</td><td>Port=1I:Box=3:Bay=4</td><td>HPG3</td></tr>
+<tr><td>Embedded Video Controller</td><td>Embedded Device</td><td>2.5</td></tr>
+<tr><td>HPE Eth 10/25Gb 2p DUMMY-ID-27 Adptr</td><td>Embedded ALOM</td><td>14.32.1010</td></tr>
+<tr><td>HPE Eth 10Gb 2p 562T Adptr</td><td>PCI-E Slot 1</td><td>10.55.3</td></tr>
+<tr><td>HPE Ethernet 1Gb 4-port 331i Adapter - NIC</td><td>Embedded LOM</td><td>20.30.41</td></tr>
+<tr><td>HPE Smart Array P408i-a SR Gen10</td><td>Embedded RAID</td><td>1.04</td></tr>
+<tr><td>HPE Smart Storage Energy Pack 1 Firmware</td><td>Embedded Device</td><td>0.60</td></tr>
+<tr><td>iLO 5</td><td>System Board</td><td>3.08 Sep 12 2024</td></tr>
+<tr><td>Innovation Engine (IE) Firmware</td><td>System Board</td><td>0.2.3.0</td></tr>
+<tr><td>Intelligent Platform Abstraction Data</td><td>System Board</td><td>16.5.0 Build 53</td></tr>
+<tr><td>Power Management Controller Firmware</td><td>System Board</td><td>1.1.4</td></tr>
+<tr><td>Power Management Controller FW Bootloader</td><td>System Board</td><td>1.1</td></tr>
+<tr><td>Power Supply Firmware</td><td>Bay 1</td><td>1.00</td></tr>
+<tr><td>Power Supply Firmware</td><td>Bay 2</td><td>1.00</td></tr>
+<tr><td>Redundant System ROM</td><td>System Board</td><td>U30 v2.90 (07/20/2023)</td></tr>
+<tr><td>Server Platform Services (SPS) Descriptor</td><td>System Board</td><td>1.2 0</td></tr>
+<tr><td>Server Platform Services (SPS) Firmware</td><td>System Board</td><td>4.1.5.2</td></tr>
+<tr><td>System Programmable Logic Device</td><td>System Board</td><td>0x2A</td></tr>
+<tr><td>System ROM</td><td>System Board</td><td>U30 v3.30 (07/31/2024)</td></tr>
+</tbody></table>
+<div class="Caption">Table 18 - Firmware - HPE-iLO5</div><br /></div>
+<a name="dac043d2-3b55-4ae5-8075-d2875c7b1610"><h2 class="Heading2">1.11 Hardware Logs</h2></a><div>The following table summarises the hardware logs of HPE-iLO5.</div><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:40%; min-width:40%; width:40%" /><col style="max-width:20%; min-width:20%; width:20%" /><col style="max-width:20%; min-width:20%; width:20%" /><col style="max-width:20%; min-width:20%; width:20%" /></colgroup>
+<thead><tr><th>Log</th><th>Entries</th><th>Critical</th><th>Warning</th></tr></thead><tbody>
+<tr><td>IML</td><td>8</td><td>2</td><td>3</td></tr>
+</tbody></table>
+<div class="Caption">Table 19 - Hardware Logs - HPE-iLO5</div><br /></div>
+<a name="b2ae515d-4335-4078-80cc-f3739eb4e193"><h3 class="Heading3">1.11.1 Critical and Warning Events</h3></a><div>The newest 20 critical and warning events of each log (UTC).</div><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:12%; min-width:12%; width:12%" /><col style="max-width:15%; min-width:15%; width:15%" /><col style="max-width:13%; min-width:13%; width:13%" /><col style="max-width:49%; min-width:49%; width:49%" /><col style="max-width:11%; min-width:11%; width:11%" /></colgroup>
+<thead><tr><th>Log</th><th>Time</th><th>Severity</th><th>Message</th><th>Repaired</th></tr></thead><tbody>
+<tr><td>IML</td><td>2000-08-21 15:59</td><td>Warning</td><td>System Power Supplies Not Redundant</td><td>No</td></tr>
+<tr><td>IML</td><td>2000-08-21 15:59</td><td>Warning</td><td>System Power Supply: Input Power Loss or Unplugged Power Cord, Verify Power Supply Input (Power Supply 2)</td><td>No</td></tr>
+<tr><td>IML</td><td>2000-08-14 17:25</td><td style="font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; background-color: #f9d5d0;">Critical</td><td>Non-Volatile Memory Corruption Detected. Configuration settings restored to defaults. If enabled, Secure Boot security settings may be lost.</td><td>No</td></tr>
+<tr><td>IML</td><td>--</td><td>Warning</td><td>Invalid Server Serial Number and Product ID - The Serial Number and/or Product ID have been corrupted or lost.</td><td>No</td></tr>
+<tr><td>IML</td><td>--</td><td style="font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; background-color: #f9d5d0;">Critical</td><td>One-button secure erase completed. User data erase status: Completed With Error.  System settings erase status: Completed Successfully.</td><td>No</td></tr>
+</tbody></table>
+<div class="Caption">Table 20 - Critical and Warning Events - HPE-iLO5</div><br /></div>
+<div><span style="font-weight: bold; text-decoration: underline;">Health Check:</span></div><br /><div>Critical events in the hardware logs that are not marked as repaired: 2. Check whether these events are still relevant.</div><br /><a name="5b6979f8-5e41-4e06-8506-12e2f70acd0b"><h2 class="Heading2">1.12 Health Check Summary</h2></a><div>The health checks of HPE-iLO5 have 2 findings.</div><br /><div style="word-break: break-word; overflow-wrap: anywhere; "><table class="tabledefault" style="width:100%; table-layout: fixed;"><colgroup><col style="max-width:18%; min-width:18%; width:18%" /><col style="max-width:12%; min-width:12%; width:12%" /><col style="max-width:35%; min-width:35%; width:35%" /><col style="max-width:35%; min-width:35%; width:35%" /></colgroup>
+<thead><tr><th>Area</th><th>Severity</th><th>Finding</th><th>Recommendation</th></tr></thead><tbody>
+<tr><td>System Overview</td><td style="font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; background-color: #ffe9a3;">Warning</td><td>Secure Boot is disabled.</td><td>Enable Secure Boot if the operating system supports it.</td></tr>
+<tr><td>Hardware Logs</td><td style="font-family: 'Segoe Ui'; font-size: 0.83rem; text-align: left; font-weight: normal; color: #0a1a33; background-color: #ffe9a3;">Warning</td><td>Critical events in the hardware logs that are not marked as repaired: 2.</td><td>Check whether these events are still relevant.</td></tr>
+</tbody></table>
+<div class="Caption">Table 21 - Health Check Summary - HPE-iLO5</div><br /></div>
+</div>
+<div><br /><div class="Footer">Page 3</div></div></div></div></body>

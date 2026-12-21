@@ -35,6 +35,9 @@ InvokeAsBuiltReportDMTFRedfish = ConvertFrom-StringData @'
 '@
 
 GetAbrRfSystem = ConvertFrom-StringData @'
+    InfoLevel = Systemübersicht: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: Systemübersicht.
+    ErrorMessage = {0}, Abschnitt Systemübersicht konnte nicht dokumentiert werden: {1}
     Heading = Systemübersicht
     Paragraph = Die folgende Tabelle fasst den Server {0} zusammen.
     HostName = Hostname
@@ -59,6 +62,9 @@ GetAbrRfSystem = ConvertFrom-StringData @'
 '@
 
 GetAbrRfManager = ConvertFrom-StringData @'
+    InfoLevel = Management-Controller: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: Management-Controller.
+    ErrorMessage = {0}, Abschnitt Management-Controller konnte nicht dokumentiert werden: {1}
     Heading = Management-Controller
     Paragraph = Die folgenden Tabellen dokumentieren den Management-Controller von {0}.
     Address = Adresse
@@ -93,6 +99,9 @@ GetAbrRfManager = ConvertFrom-StringData @'
 '@
 
 GetAbrRfProcessor = ConvertFrom-StringData @'
+    InfoLevel = Prozessoren: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: Prozessoren.
+    ErrorMessage = {0}, Abschnitt Prozessoren konnte nicht dokumentiert werden: {1}
     Heading = Prozessoren
     Paragraph = Die folgende Tabelle listet die Prozessoren von {0} auf.
     Socket = Sockel
@@ -106,6 +115,9 @@ GetAbrRfProcessor = ConvertFrom-StringData @'
 '@
 
 GetAbrRfMemory = ConvertFrom-StringData @'
+    InfoLevel = Arbeitsspeicher: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: Arbeitsspeicher.
+    ErrorMessage = {0}, Abschnitt Arbeitsspeicher konnte nicht dokumentiert werden: {1}
     Heading = Arbeitsspeicher
     Paragraph = {0} hat {1} Speichermodule mit insgesamt {2} GiB.
     ParagraphSlots = {0} hat {1} Speichermodule in {2} Steckplätzen mit insgesamt {3} GiB.
@@ -121,6 +133,9 @@ GetAbrRfMemory = ConvertFrom-StringData @'
 '@
 
 GetAbrRfStorage = ConvertFrom-StringData @'
+    InfoLevel = Speicher: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: Speicher.
+    ErrorMessage = {0}, Abschnitt Speicher konnte nicht dokumentiert werden: {1}
     Heading = Speicher
     Paragraph = Die folgenden Tabellen dokumentieren den lokalen Speicher von {0}.
     HeadingControllers = Speichercontroller
@@ -152,6 +167,9 @@ GetAbrRfStorage = ConvertFrom-StringData @'
 '@
 
 GetAbrRfNetwork = ConvertFrom-StringData @'
+    InfoLevel = Netzwerkadapter: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: Netzwerkadapter.
+    ErrorMessage = {0}, Abschnitt Netzwerkadapter konnte nicht dokumentiert werden: {1}
     Heading = Netzwerkadapter
     Paragraph = Die folgenden Tabellen dokumentieren die Netzwerkadapter von {0}.
     HeadingAdapters = Adapter
@@ -173,6 +191,9 @@ GetAbrRfNetwork = ConvertFrom-StringData @'
 '@
 
 GetAbrRfPCIe = ConvertFrom-StringData @'
+    InfoLevel = PCIe-Geräte: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: PCIe-Geräte.
+    ErrorMessage = {0}, Abschnitt PCIe-Geräte konnte nicht dokumentiert werden: {1}
     Heading = PCIe-Geräte
     Paragraph = Die folgende Tabelle listet die PCIe-Geräte von {0} auf.
     Device = Gerät
@@ -183,6 +204,9 @@ GetAbrRfPCIe = ConvertFrom-StringData @'
 '@
 
 GetAbrRfPower = ConvertFrom-StringData @'
+    InfoLevel = Stromversorgung: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: Stromversorgung.
+    ErrorMessage = {0}, Abschnitt Stromversorgung konnte nicht dokumentiert werden: {1}
     Heading = Stromversorgung
     Paragraph = Die folgenden Tabellen dokumentieren die Netzteile und den Stromverbrauch von {0}.
     Redundancy = Redundanzmodus
@@ -207,6 +231,9 @@ GetAbrRfPower = ConvertFrom-StringData @'
 '@
 
 GetAbrRfCooling = ConvertFrom-StringData @'
+    InfoLevel = Kühlung: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: Kühlung.
+    ErrorMessage = {0}, Abschnitt Kühlung konnte nicht dokumentiert werden: {1}
     Heading = Kühlung
     Paragraph = Die folgenden Tabellen dokumentieren die Lüfter und Temperaturen von {0}.
     HeadingFans = Lüfter
@@ -224,6 +251,9 @@ GetAbrRfCooling = ConvertFrom-StringData @'
 '@
 
 GetAbrRfFirmware = ConvertFrom-StringData @'
+    InfoLevel = Firmware: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: Firmware.
+    ErrorMessage = {0}, Abschnitt Firmware konnte nicht dokumentiert werden: {1}
     Heading = Firmware
     Paragraph = Die folgende Tabelle listet die installierten Firmware-Versionen von {0} auf.
     Component = Komponente
@@ -233,6 +263,9 @@ GetAbrRfFirmware = ConvertFrom-StringData @'
 '@
 
 GetAbrRfLog = ConvertFrom-StringData @'
+    InfoLevel = Hardware-Logs: InfoLevel ist auf {0} gesetzt.
+    Collecting = Informationen zu {0} werden gesammelt: Hardware-Logs.
+    ErrorMessage = {0}, Abschnitt Hardware-Logs konnte nicht dokumentiert werden: {1}
     Heading = Hardware-Logs
     Paragraph = Die folgende Tabelle fasst die Hardware-Logs von {0} zusammen.
     Log = Log
@@ -250,6 +283,8 @@ GetAbrRfLog = ConvertFrom-StringData @'
 '@
 
 GetAbrRfHealthCheckSummary = ConvertFrom-StringData @'
+    Collecting = Informationen zu {0} werden gesammelt: Zusammenfassung der Zustandsprüfung.
+    ErrorMessage = {0}, Abschnitt Zusammenfassung der Zustandsprüfung konnte nicht dokumentiert werden: {1}
     Heading = Zusammenfassung der Zustandsprüfung
     NoFindings = Die Zustandsprüfungen von {0} haben keine Befunde ergeben.
     Paragraph = Die Zustandsprüfungen von {0} haben {1} Befunde ergeben.

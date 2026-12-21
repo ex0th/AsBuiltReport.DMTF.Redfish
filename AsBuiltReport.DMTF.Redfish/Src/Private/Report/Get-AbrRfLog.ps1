@@ -5,6 +5,9 @@
     .NOTES
         Author:         Silas Süßmilch
         Github:         ex0th
+        Credits:        Iain Brighton (@iainbrighton) - PScribo module
+    .LINK
+        https://github.com/ex0th/AsBuiltReport.DMTF.Redfish
     #>
     [CmdletBinding()]
     param (
@@ -12,6 +15,7 @@
 
     begin {
         $LocalizedData = $reportTranslate.GetAbrRfLog
+        Write-PScriboMessage ($LocalizedData.InfoLevel -f $InfoLevel.Logs)
     }
 
     process {
@@ -19,6 +23,8 @@
             if ([int]$InfoLevel.Logs -lt 1) {
                 return
             }
+            Write-PScriboMessage ($LocalizedData.Collecting -f $RfObjectName)
+
             $Logs = @(Get-RfLog -Connection $RfConnection -System $RfSystem -Manager $RfManager)
             if ($Logs.Count -eq 0) {
                 return
@@ -68,7 +74,7 @@
                 Write-RfHealthCheck -Area $LocalizedData.Heading -Finding $Findings
             }
         } catch {
-            Write-PScriboMessage -IsWarning "$($MyInvocation.MyCommand.Name): $($_.Exception.Message)"
+            Write-PScriboMessage -IsWarning ($LocalizedData.ErrorMessage -f $RfObjectName, $_.Exception.Message)
         }
     }
 
