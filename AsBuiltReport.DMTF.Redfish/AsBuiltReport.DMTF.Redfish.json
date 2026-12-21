@@ -1,0 +1,69 @@
+{
+    "Report": {
+        "Name": "Server Hardware As Built Report",
+        "Version": "1.0",
+        "Status": "Released",
+        "Language": "en-US",
+        "ShowCoverPageImage": true,
+        "ShowTableOfContents": true,
+        "ShowHeaderFooter": true,
+        "ShowTableCaptions": true
+    },
+    "Options": {
+        "_comment_": "SkipCertificateCheck: true accepts self-signed certificates of the controllers. LogEntries: newest critical and warning log entries per log.",
+        "SkipCertificateCheck": true,
+        "TimeoutSec": 60,
+        "UseExpand": true,
+        "ShowEmptyDimmSlots": false,
+        "LogEntries": 20
+    },
+    "InfoLevel": {
+        "_comment_": "0 = Disabled, 1 = Enabled / Summary, 2 = Adv Summary, 3 = Detailed, 4 = Adv Detailed, 5 = Comprehensive",
+        "System": 1,
+        "Manager": 1,
+        "Processor": 1,
+        "Memory": 1,
+        "Storage": 1,
+        "Network": 1,
+        "PCIe": 1,
+        "Power": 1,
+        "Cooling": 1,
+        "Firmware": 1,
+        "Logs": 1
+    },
+    "HealthCheck": {
+        "System": {
+            "Health": true,
+            "SecureBoot": true
+        },
+        "Manager": {
+            "InsecureServices": true,
+            "LicenseExpiration": true
+        },
+        "Processor": {
+            "Health": true
+        },
+        "Memory": {
+            "Health": true
+        },
+        "Storage": {
+            "ControllerHealth": true,
+            "DriveHealth": true,
+            "DriveLife": true,
+            "VolumeHealth": true
+        },
+        "Network": {
+            "Health": true
+        },
+        "Power": {
+            "Health": true,
+            "Redundancy": true
+        },
+        "Cooling": {
+            "Health": true
+        },
+        "Logs": {
+            "OpenEvents": true
+        }
+    }
+}
