@@ -16,9 +16,13 @@
         Github:         ex0th
         Credits:        Iain Brighton (@iainbrighton) - PScribo module
                         Martin Cooper (@mc1903) - AsBuiltReport.HPE.iLO, the model for the chapters
+    .LINK
+        https://github.com/ex0th/AsBuiltReport.DMTF.Redfish
     .EXAMPLE
         PS C:\> New-AsBuiltReport -Report DMTF.Redfish -Target 'ilo01.example.com' -Credential $Credential -Format Html,Word -EnableHealthCheck -OutputFolderPath 'C:\Reports'
     #>
+    # New-AsBuiltReport calls this function with -Target and -Credential. -Token and -UseInteractiveAuth are not
+    # supported, because a management controller needs a user name and password.
     [CmdletBinding()]
     param (
         [String[]] $Target,

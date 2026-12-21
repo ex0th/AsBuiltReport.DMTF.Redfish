@@ -35,6 +35,9 @@ InvokeAsBuiltReportDMTFRedfish = ConvertFrom-StringData @'
 '@
 
 GetAbrRfSystem = ConvertFrom-StringData @'
+    InfoLevel = System Overview InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: System Overview.
+    ErrorMessage = Unable to document {0}, section System Overview: {1}
     Heading = System Overview
     Paragraph = The following table summarises the server {0}.
     HostName = Host Name
@@ -59,6 +62,9 @@ GetAbrRfSystem = ConvertFrom-StringData @'
 '@
 
 GetAbrRfManager = ConvertFrom-StringData @'
+    InfoLevel = Management Controller InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: Management Controller.
+    ErrorMessage = Unable to document {0}, section Management Controller: {1}
     Heading = Management Controller
     Paragraph = The following tables document the management controller of {0}.
     Address = Address
@@ -93,6 +99,9 @@ GetAbrRfManager = ConvertFrom-StringData @'
 '@
 
 GetAbrRfProcessor = ConvertFrom-StringData @'
+    InfoLevel = Processors InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: Processors.
+    ErrorMessage = Unable to document {0}, section Processors: {1}
     Heading = Processors
     Paragraph = The following table lists the processors of {0}.
     Socket = Socket
@@ -106,6 +115,9 @@ GetAbrRfProcessor = ConvertFrom-StringData @'
 '@
 
 GetAbrRfMemory = ConvertFrom-StringData @'
+    InfoLevel = Memory InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: Memory.
+    ErrorMessage = Unable to document {0}, section Memory: {1}
     Heading = Memory
     Paragraph = {0} has {1} memory modules with {2} GiB in total.
     ParagraphSlots = {0} has {1} memory modules in {2} slots with {3} GiB in total.
@@ -121,6 +133,9 @@ GetAbrRfMemory = ConvertFrom-StringData @'
 '@
 
 GetAbrRfStorage = ConvertFrom-StringData @'
+    InfoLevel = Storage InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: Storage.
+    ErrorMessage = Unable to document {0}, section Storage: {1}
     Heading = Storage
     Paragraph = The following tables document the local storage of {0}.
     HeadingControllers = Storage Controllers
@@ -152,6 +167,9 @@ GetAbrRfStorage = ConvertFrom-StringData @'
 '@
 
 GetAbrRfNetwork = ConvertFrom-StringData @'
+    InfoLevel = Network Adapters InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: Network Adapters.
+    ErrorMessage = Unable to document {0}, section Network Adapters: {1}
     Heading = Network Adapters
     Paragraph = The following tables document the network adapters of {0}.
     HeadingAdapters = Adapters
@@ -173,6 +191,9 @@ GetAbrRfNetwork = ConvertFrom-StringData @'
 '@
 
 GetAbrRfPCIe = ConvertFrom-StringData @'
+    InfoLevel = PCIe Devices InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: PCIe Devices.
+    ErrorMessage = Unable to document {0}, section PCIe Devices: {1}
     Heading = PCIe Devices
     Paragraph = The following table lists the PCIe devices of {0}.
     Device = Device
@@ -183,6 +204,9 @@ GetAbrRfPCIe = ConvertFrom-StringData @'
 '@
 
 GetAbrRfPower = ConvertFrom-StringData @'
+    InfoLevel = Power InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: Power.
+    ErrorMessage = Unable to document {0}, section Power: {1}
     Heading = Power
     Paragraph = The following tables document the power supplies and the power consumption of {0}.
     Redundancy = Redundancy Mode
@@ -207,6 +231,9 @@ GetAbrRfPower = ConvertFrom-StringData @'
 '@
 
 GetAbrRfCooling = ConvertFrom-StringData @'
+    InfoLevel = Cooling InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: Cooling.
+    ErrorMessage = Unable to document {0}, section Cooling: {1}
     Heading = Cooling
     Paragraph = The following tables document the fans and temperatures of {0}.
     HeadingFans = Fans
@@ -224,6 +251,9 @@ GetAbrRfCooling = ConvertFrom-StringData @'
 '@
 
 GetAbrRfFirmware = ConvertFrom-StringData @'
+    InfoLevel = Firmware InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: Firmware.
+    ErrorMessage = Unable to document {0}, section Firmware: {1}
     Heading = Firmware
     Paragraph = The following table lists the installed firmware versions of {0}.
     Component = Component
@@ -233,6 +263,9 @@ GetAbrRfFirmware = ConvertFrom-StringData @'
 '@
 
 GetAbrRfLog = ConvertFrom-StringData @'
+    InfoLevel = Hardware Logs InfoLevel set at {0}.
+    Collecting = Collecting information for {0}: Hardware Logs.
+    ErrorMessage = Unable to document {0}, section Hardware Logs: {1}
     Heading = Hardware Logs
     Paragraph = The following table summarises the hardware logs of {0}.
     Log = Log
@@ -250,6 +283,8 @@ GetAbrRfLog = ConvertFrom-StringData @'
 '@
 
 GetAbrRfHealthCheckSummary = ConvertFrom-StringData @'
+    Collecting = Collecting information for {0}: Health Check Summary.
+    ErrorMessage = Unable to document {0}, section Health Check Summary: {1}
     Heading = Health Check Summary
     NoFindings = The health checks of {0} have no findings.
     Paragraph = The health checks of {0} have {1} findings.

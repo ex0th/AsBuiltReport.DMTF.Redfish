@@ -1,4 +1,22 @@
-# Changelog
+# :arrows_clockwise: DMTF Redfish As Built Report Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Repository files of the AsBuiltReport Plaster template: issue and pull request templates, contributing guide, code of conduct, security policy, VS Code settings, sample reports
+- Template tests for manifest, exported functions, module structure, report configuration and language files; tests also run on Linux and macOS
+- Progress messages and localised error messages in every report section
+
+### Changed
+
+- README and module manifest follow the structure of the Plaster template
+- One workflow per task (Pester, PSScriptAnalyzer, Release, Stale) instead of the combined CI workflow
 
 ## [0.1.0-prototype1] - 2026-12-21
 

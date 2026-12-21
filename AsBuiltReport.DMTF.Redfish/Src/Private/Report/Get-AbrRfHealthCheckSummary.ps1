@@ -5,6 +5,9 @@
     .NOTES
         Author:         Silas Süßmilch
         Github:         ex0th
+        Credits:        Iain Brighton (@iainbrighton) - PScribo module
+    .LINK
+        https://github.com/ex0th/AsBuiltReport.DMTF.Redfish
     #>
     [CmdletBinding()]
     param (
@@ -19,6 +22,8 @@
             if (-not $Healthcheck) {
                 return
             }
+            Write-PScriboMessage ($LocalizedData.Collecting -f $RfObjectName)
+
             $Ordered = @(@($RfFindings | Where-Object { $_.Severity -eq 'Critical' }) + @($RfFindings | Where-Object { $_.Severity -ne 'Critical' }))
             $Obj = @(foreach ($Item in $Ordered) {
                     $Row = [PSCustomObject][ordered]@{
@@ -40,7 +45,7 @@
                 }
             }
         } catch {
-            Write-PScriboMessage -IsWarning "$($MyInvocation.MyCommand.Name): $($_.Exception.Message)"
+            Write-PScriboMessage -IsWarning ($LocalizedData.ErrorMessage -f $RfObjectName, $_.Exception.Message)
         }
     }
 

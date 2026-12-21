@@ -5,6 +5,9 @@
     .NOTES
         Author:         Silas Süßmilch
         Github:         ex0th
+        Credits:        Iain Brighton (@iainbrighton) - PScribo module
+    .LINK
+        https://github.com/ex0th/AsBuiltReport.DMTF.Redfish
     #>
     [CmdletBinding()]
     param (
@@ -12,6 +15,7 @@
 
     begin {
         $LocalizedData = $reportTranslate.GetAbrRfSystem
+        Write-PScriboMessage ($LocalizedData.InfoLevel -f $InfoLevel.System)
     }
 
     process {
@@ -19,6 +23,8 @@
             if ([int]$InfoLevel.System -lt 1) {
                 return
             }
+            Write-PScriboMessage ($LocalizedData.Collecting -f $RfObjectName)
+
             $Secure = Get-RfResource -Connection $RfConnection -Uri (Get-RfValue $RfSystem 'SecureBoot')
             $SecureBoot = Get-RfValue $Secure 'SecureBootCurrentBoot'
             if (-not $SecureBoot -and $null -ne (Get-RfValue $Secure 'SecureBootEnable')) {
@@ -65,7 +71,7 @@
                 Write-RfHealthCheck -Area $LocalizedData.Heading -Finding $Findings
             }
         } catch {
-            Write-PScriboMessage -IsWarning "$($MyInvocation.MyCommand.Name): $($_.Exception.Message)"
+            Write-PScriboMessage -IsWarning ($LocalizedData.ErrorMessage -f $RfObjectName, $_.Exception.Message)
         }
     }
 
