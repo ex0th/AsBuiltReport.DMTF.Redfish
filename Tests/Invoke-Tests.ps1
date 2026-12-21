@@ -67,13 +67,15 @@ $RequiredModules = @(
 
 # On Windows, Install-Module -Scope CurrentUser writes to this folder. Windows PowerShell 5.1 leaves it off
 # PSModulePath when a user-level PSModulePath environment variable is set, so add it for this test run if missing.
-$UserModuleFolder = Join-Path -Path ([Environment]::GetFolderPath('MyDocuments')) -ChildPath $(if ($PSVersion.Major -ge 6) { 'PowerShell\Modules' } else { 'WindowsPowerShell\Modules' })
 $ModulePaths = @($env:PSModulePath -split [IO.Path]::PathSeparator | ForEach-Object { $_.TrimEnd('\', '/') })
-$OnWindows = $PSVersion.Major -lt 6 -or $IsWindows
-if ($OnWindows -and $ModulePaths -notcontains $UserModuleFolder.TrimEnd('\', '/')) {
-    Write-Host "Adding $UserModuleFolder to PSModulePath for this test run" -ForegroundColor Yellow
-    $env:PSModulePath = $UserModuleFolder + [IO.Path]::PathSeparator + $env:PSModulePath
-    $ModulePaths = @($UserModuleFolder.TrimEnd('\', '/')) + $ModulePaths
+if ($PSVersion.Major -lt 6 -or $IsWindows) {
+    # Windows only: on Linux, GetFolderPath returns an empty string if the Documents folder does not exist.
+    $UserModuleFolder = Join-Path -Path ([Environment]::GetFolderPath('MyDocuments')) -ChildPath $(if ($PSVersion.Major -ge 6) { 'PowerShell\Modules' } else { 'WindowsPowerShell\Modules' })
+    if ($ModulePaths -notcontains $UserModuleFolder.TrimEnd('\', '/')) {
+        Write-Host "Adding $UserModuleFolder to PSModulePath for this test run" -ForegroundColor Yellow
+        $env:PSModulePath = $UserModuleFolder + [IO.Path]::PathSeparator + $env:PSModulePath
+        $ModulePaths = @($UserModuleFolder.TrimEnd('\', '/')) + $ModulePaths
+    }
 }
 
 # Get-Module -ListAvailable also finds a module nested deeper in a PSModulePath folder, such as the module folder

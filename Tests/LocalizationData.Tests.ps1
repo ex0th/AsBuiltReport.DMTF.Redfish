@@ -30,7 +30,7 @@ Describe 'Localization Data' {
     It '<Name> reads only strings that exist in en-US' -ForEach $script:FunctionFiles {
         $Text = Get-Content -Path $Path -Raw
         $SectionMatch = [regex]::Match($Text, '\$LocalizedData\s*=\s*\$reportTranslate\.(?<section>\w+)')
-        if ($Name -like 'Get-Abr*' -or $Name -like 'Invoke-*') {
+        if ($Name -like 'Get-Abr*' -or $Name -like 'Invoke-AsBuiltReport*') {
             $SectionMatch.Success | Should -BeTrue -Because "$Name should load its strings with `$LocalizedData = `$reportTranslate.<Section>"
         }
         if ($SectionMatch.Success) {

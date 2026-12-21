@@ -9,7 +9,8 @@ jobs:
     - name: lint
       uses: alagoutte/github-action-psscriptanalyzer@master
       with:
-        sendComment: true
+        # The job token may not write comments; the findings are in the job log.
+        sendComment: false
         failOnErrors: true
         failOnWarnings: false
         failOnInfos: false
