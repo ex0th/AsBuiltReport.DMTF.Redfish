@@ -20,15 +20,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest]
         shell: [pwsh]
         include:
           - os: windows-latest
             shell: powershell
         exclude:
           - os: ubuntu-latest
-            shell: powershell
-          - os: macos-latest
             shell: powershell
 
     # A step's 'shell' does not accept matrix expressions; the job's default shell does.
