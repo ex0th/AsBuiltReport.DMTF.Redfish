@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repository files of the AsBuiltReport Plaster template: issue and pull request templates, contributing guide, code of conduct, security policy, VS Code settings, sample reports
 - Template tests for manifest, exported functions, module structure, report configuration and language files; tests also run on Linux and macOS
 - Progress messages and localised error messages in every report section
+- README banner in the style of the AsBuiltReport modules
 
 ### Changed
 

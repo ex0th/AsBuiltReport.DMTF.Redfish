@@ -1,16 +1,20 @@
 <p align="center">
+    <a href="https://www.asbuiltreport.com/">
+        <img src=".github/assets/AsBuiltReport.DMTF.Redfish.png" alt="AsBuiltReport.DMTF.Redfish" width="880"></a>
+</p>
+<p align="center">
     <a href="https://github.com/ex0th/AsBuiltReport.DMTF.Redfish/graphs/commit-activity" alt="GitHub Last Commit">
         <img src="https://img.shields.io/github/last-commit/ex0th/AsBuiltReport.DMTF.Redfish/master.svg" /></a>
     <a href="https://raw.githubusercontent.com/ex0th/AsBuiltReport.DMTF.Redfish/master/LICENSE" alt="GitHub License">
         <img src="https://img.shields.io/github/license/ex0th/AsBuiltReport.DMTF.Redfish.svg" /></a>
+    <a href="https://github.com/ex0th/AsBuiltReport.DMTF.Redfish/graphs/contributors" alt="GitHub Contributors">
+        <img src="https://img.shields.io/github/contributors/ex0th/AsBuiltReport.DMTF.Redfish.svg?color=012456"/></a>
 </p>
 
-# AsBuiltReport.DMTF.Redfish
-
-## <img src="https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/section-icons/in-development.svg" alt="" width="24" height="24" align="top"> THIS MODULE IS A PROTOTYPE
+## <img src="https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/section-icons/in-development.svg" alt="" width="24" height="24" align="top"> THIS ASBUILTREPORT MODULE IS CURRENTLY IN DEVELOPMENT AND MIGHT NOT YET BE FUNCTIONAL
 
 > [!NOTE]
-> This is a personal repository. The module is not part of the AsBuiltReport organisation and not in the PowerShell Gallery. Its name and the multi-vendor approach have not been agreed with the organisation yet.
+> This is a prototype in a personal repository. The module is not part of the AsBuiltReport organisation and not in the PowerShell Gallery. Its name and the multi-vendor approach have not been agreed with the organisation yet.
 
 DMTF Redfish As Built Report is a PowerShell module which works in conjunction with [AsBuiltReport.Core](https://github.com/AsBuiltReport/AsBuiltReport.Core).
 
@@ -64,17 +68,26 @@ An account of the management controller with login and read access. This has not
 
 ## <img src="https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/section-icons/module-installation.svg" alt="" width="24" height="24" align="top"> Module Installation
 
-1. Install AsBuiltReport.Core from the PowerShell Gallery:
-    ```powershell
-    Install-Module -Name AsBuiltReport.Core -Scope CurrentUser
-    ```
-2. Download the [code package](https://github.com/ex0th/AsBuiltReport.DMTF.Redfish/archive/refs/heads/master.zip) from GitHub and extract it.
-3. Copy the inner folder `AsBuiltReport.DMTF.Redfish`, the one that contains the `.psd1` file, to a path that is set in `$env:PSModulePath`.
-4. Unblock the downloaded files:
+### PowerShell
+The module is not in the PowerShell Gallery yet. Install the required module from there, then follow the steps under GitHub.
+
+```powershell
+# Install
+Install-Module -Name AsBuiltReport.Core -Scope CurrentUser
+
+# Update
+Update-Module -Name AsBuiltReport.Core
+```
+
+### GitHub
+
+1. Download the [code package](https://github.com/ex0th/AsBuiltReport.DMTF.Redfish/archive/refs/heads/master.zip) from GitHub and extract it.
+2. Copy the inner folder `AsBuiltReport.DMTF.Redfish`, the one that contains the `.psd1` file, to a path that is set in `$env:PSModulePath`.
+3. Unblock the downloaded files:
     ```powershell
     Get-ChildItem -Path (Get-Module -Name AsBuiltReport.DMTF.Redfish -ListAvailable).ModuleBase -Recurse -File | Unblock-File
     ```
-5. Close and reopen the PowerShell terminal window.
+4. Close and reopen the PowerShell terminal window.
 
 ## <img src="https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/section-icons/configuration.svg" alt="" width="24" height="24" align="top"> Configuration
 
