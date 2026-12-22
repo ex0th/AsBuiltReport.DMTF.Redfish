@@ -278,7 +278,7 @@ GetAbrRfLog = ConvertFrom-StringData @'
     Severity = Severity
     Message = Message
     Repaired = Repaired
-    OpenFinding = Critical events in the hardware logs that are not marked as repaired: {0}.
+    OpenFinding = Critical events in the hardware logs that are not marked as repaired: {0}, the newest from {1} (UTC).
     OpenBP = Check whether these events are still relevant.
 '@
 

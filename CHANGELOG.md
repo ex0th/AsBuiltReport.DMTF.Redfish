@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README and module manifest follow the structure of the Plaster template
 - One workflow per task (Pester, PSScriptAnalyzer, Release, Stale) instead of the combined CI workflow
 
+### Fixed
+
+- Fibre Channel ports of iDRAC show the world wide port name instead of the node name
+- The finding on open critical log events names the date of the newest event
+
 ## [0.1.0-prototype1] - 2026-12-21
 
 ### Added
