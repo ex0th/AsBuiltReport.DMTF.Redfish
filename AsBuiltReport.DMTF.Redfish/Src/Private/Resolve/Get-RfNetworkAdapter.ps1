@@ -21,6 +21,23 @@ function Get-RfNetworkAdapter {
         if ($Ports.Count -eq 0) {
             $Ports = @(Get-RfCollection -Connection $Connection -Uri (Get-RfValue $Adapter 'NetworkPorts'))
         }
+        # iDRAC lists the world wide node name at Fibre Channel ports. Zoning needs the port name, which is a property
+        # of the device function.
+        $PortNames = @{}
+        if (@($Ports | Where-Object { Get-RfValue $_ 'FibreChannel.AssociatedWorldWideNames' }).Count -gt 0) {
+            foreach ($Function in @(Get-RfCollection -Connection $Connection -Uri (Get-RfValue $Adapter 'NetworkDeviceFunctions'))) {
+                $Wwpn = Get-RfValue $Function 'FibreChannel.WWPN', 'FibreChannel.PermanentWWPN'
+                if (-not $Wwpn) {
+                    continue
+                }
+                foreach ($Path in 'Links.PhysicalNetworkPortAssignment.@odata.id', 'Links.PhysicalPortAssignment.@odata.id') {
+                    $PortLink = Get-RfValue $Function $Path
+                    if ($PortLink -and -not $PortNames.ContainsKey($PortLink)) {
+                        $PortNames[$PortLink] = $Wwpn
+                    }
+                }
+            }
+        }
         $Name = Get-RfValue $Adapter 'Model', 'Name', 'Id'
         if ($Name -eq 'Network Adapter View') {
             # iDRAC uses this placeholder for adapters of other vendors; the PCIe device names the chip.
@@ -40,7 +57,7 @@ function Get-RfNetworkAdapter {
                 Firmware = Get-RfValue $Adapter 'Controllers.0.FirmwarePackageVersion'
                 Health = Get-RfValue $Adapter 'Status.Health'
                 State = Get-RfValue $Adapter 'Status.State'
-                Ports = @($Ports | ForEach-Object { ConvertTo-RfPort -Port $_ })
+                Ports = @($Ports | ForEach-Object { ConvertTo-RfPort -Port $_ -WorldWidePortName $PortNames[[string](Get-RfValue $_ '@odata.id')] })
             })
     }
     if ($Vendor -eq 'HPE') {
