@@ -14,7 +14,7 @@
 ## <img src="https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/section-icons/in-development.svg" alt="" width="24" height="24" align="top"> THIS ASBUILTREPORT MODULE IS CURRENTLY IN DEVELOPMENT AND MIGHT NOT YET BE FUNCTIONAL
 
 > [!NOTE]
-> This is a prototype in a personal repository. The module is not part of the AsBuiltReport organisation and not in the PowerShell Gallery. Its name and the multi-vendor approach have not been agreed with the organisation yet.
+> This is a prototype in a personal repository. The module is not part of the AsBuiltReport organisation and not in the PowerShell Gallery. The name and the multi-vendor approach have the support of the AsBuiltReport maintainer, see [discussion #29](https://github.com/orgs/AsBuiltReport/discussions/29).
 
 DMTF Redfish As Built Report is a PowerShell module which works in conjunction with [AsBuiltReport.Core](https://github.com/AsBuiltReport/AsBuiltReport.Core).
 
