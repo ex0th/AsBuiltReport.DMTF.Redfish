@@ -57,7 +57,7 @@
             $Findings = @(if ($Healthcheck.Logs.OpenEvents) {
                     $Open = @($Logs | ForEach-Object { $_.Entries } | Where-Object { $_.Severity -eq 'Critical' -and -not $_.Repaired })
                     if ($Open.Count -gt 0) {
-                        New-RfFinding -Finding ($LocalizedData.OpenFinding -f $Open.Count) -Recommendation $LocalizedData.OpenBP
+                        New-RfFinding -Finding ($LocalizedData.OpenFinding -f $Open.Count, (ConvertTo-RfText (@($Open | ForEach-Object { $_.Created } | Sort-Object -Descending)[0]))) -Recommendation $LocalizedData.OpenBP
                     }
                 })
             Section -Style Heading2 $LocalizedData.Heading {

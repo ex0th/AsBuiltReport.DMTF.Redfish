@@ -6,7 +6,9 @@ function ConvertTo-RfPort {
     [CmdletBinding()]
     param (
         [Parameter(Mandatory)] [Object] $Port,
-        [Int] $Number
+        [Int] $Number,
+        # World wide port name from the device function, see Get-RfNetworkAdapter.
+        [String] $WorldWidePortName
     )
 
     $Link = switch -Regex ([string](Get-RfValue $Port 'LinkStatus')) {
@@ -20,7 +22,7 @@ function ConvertTo-RfPort {
         $Gbps = $(if ($Mbps) { [double]$Mbps / 1000 })
     }
     $Macs = @(Get-RfValue $Port 'Ethernet.AssociatedMACAddresses', 'AssociatedNetworkAddresses', 'MacAddress', 'MACAddress')
-    $Wwn = Get-RfValue $Port 'FibreChannel.AssociatedWorldWideNames'
+    $Wwn = $(if ($WorldWidePortName) { $WorldWidePortName } else { Get-RfValue $Port 'FibreChannel.AssociatedWorldWideNames' })
     if ($Wwn) {
         $Macs = @($Wwn)
     }

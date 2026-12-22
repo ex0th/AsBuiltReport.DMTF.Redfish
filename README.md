@@ -32,12 +32,13 @@ Below are the instructions on how to install, configure and generate a DMTF Redf
 | Controller | Tested with | Result |
 |---|---|---|
 | HPE iLO 5 (Gen10, Gen10 Plus) | captures of two servers | all chapters |
-| Dell iDRAC9 (R740), iDRAC10 (R770) | captures | all chapters |
+| Dell iDRAC9 | live server (R740xd, firmware 7.00), capture (R740) | all chapters |
+| Dell iDRAC10 (R770) | capture | all chapters |
 | Lenovo XCC (SR630 V2) | capture | all chapters |
 | Supermicro | captures of two servers | standard chapters only |
 | Dell iDRAC8, HPE iLO 6 and iLO 7, Lenovo XCC2 and XCC3, Cisco CIMC | - | not tested |
 
-Captures are saved Redfish responses of real servers. The module has not been tested against live hardware yet.
+Captures are saved Redfish responses of real servers. Live tests so far cover one Dell server only.
 
 ### PowerShell
 This report is compatible with the following PowerShell versions;
@@ -64,7 +65,7 @@ Windows PowerShell 5.1 or PowerShell 7, and the following PowerShell module are 
 The reporting machine needs HTTPS access to the management controllers.
 
 ### <img src="https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/section-icons/required-privileges.svg" alt="" width="20" height="20" align="top"> Required Privileges
-An account of the management controller with login and read access. This has not been verified on live hardware yet; sections that the account may not read are missing in the report. All targets of a run use the same credential.
+An account of the management controller with login and read access. This has only been tested with an administrator account so far; sections that the account may not read are missing in the report. All targets of a run use the same credential.
 
 ## <img src="https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/section-icons/module-installation.svg" alt="" width="24" height="24" align="top"> Module Installation
 

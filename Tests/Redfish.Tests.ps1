@@ -74,6 +74,20 @@ Describe 'Redfish data' {
         It 'returns the LLDP neighbour' {
             @($Hpe.Network | ForEach-Object { $_.Ports } | Where-Object { $_.Neighbour }).Count | Should -Be 2
         }
+        It 'returns the port name and not the node name of Fibre Channel ports' {
+            $Ports = & $Module {
+                $Base = '/redfish/v1/Chassis/1/NetworkAdapters'
+                $Connection = [PSCustomObject]@{ Mode = 'Folder'; ExpandQuery = $null; Errors = @(); Cache = @{
+                        $Base = '{"Members":[{"Id":"FC.Slot.1","Model":"HBA","Ports":{"@odata.id":"/P"},"NetworkDeviceFunctions":{"@odata.id":"/F"}}]}' | ConvertFrom-Json
+                        '/P' = '{"Members":[{"@odata.id":"/P/1","Id":"FC.Slot.1-1","FibreChannel":{"AssociatedWorldWideNames":["20:00:00:00:00:00:00:01"]}}]}' | ConvertFrom-Json
+                        '/F' = '{"Members":[{"Id":"FC.Slot.1-1","FibreChannel":{"WWPN":"21:00:00:00:00:00:00:01"},"Links":{"PhysicalNetworkPortAssignment":{"@odata.id":"/P/1"}}}]}' | ConvertFrom-Json
+                    }
+                }
+                $Chassis = [PSCustomObject]@{ NetworkAdapters = $Base }
+                (Get-RfNetworkAdapter -Connection $Connection -Chassis $Chassis -System ([PSCustomObject]@{}) -Vendor Dell).Ports
+            }
+            $Ports[0].Addresses | Should -Be '21:00:00:00:00:00:00:01'
+        }
         It 'replaces the placeholder name of iDRAC' {
             @($Dell.Network | Where-Object { $_.Name -eq 'Network Adapter View' }).Count | Should -Be 0
         }
