@@ -22,6 +22,10 @@ function ConvertTo-RfDateTime {
     if ($Value -is [DateTime]) {
         $Date = $(if ($Value.Kind -eq 'Local') { $Value.ToUniversalTime() } else { $Value })
     } else {
+        # iDRAC writes certificate dates without leading zeros, e.g. 2034-9-26T07:40:00+00:00.
+        if ([string]$Value -match '^(\d{4})-(\d{1,2})-(\d{1,2})(.*)$') {
+            $Value = '{0}-{1}-{2}{3}' -f $Matches[1], $Matches[2].PadLeft(2, '0'), $Matches[3].PadLeft(2, '0'), $Matches[4]
+        }
         # iDRAC writes 00:00:00Z for unknown dates, which would be read as today.
         if ([string]$Value -notmatch '^\d{4}-\d{2}-\d{2}') {
             return

@@ -20,5 +20,5 @@ This is a prototype maintained in spare time, so there is no guaranteed response
 
   * Use an account with read access to the management controller only
   * Set `SkipCertificateCheck` to `false` where the controllers have trusted certificates. With the default, the identity of the controller is not verified before the password is sent
-  * Review generated reports before sharing them: they contain serial numbers, IP and MAC addresses
+  * Review generated reports before sharing them: they contain serial numbers, IP and MAC addresses and the user names of the management controller
   * Never attach unedited reports or Redfish captures of real environments to an issue
