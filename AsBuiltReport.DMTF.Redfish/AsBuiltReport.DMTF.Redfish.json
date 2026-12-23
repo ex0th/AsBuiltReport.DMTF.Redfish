@@ -21,6 +21,7 @@
         "_comment_": "0 = Disabled, 1 = Enabled / Summary, 2 = Adv Summary, 3 = Detailed, 4 = Adv Detailed, 5 = Comprehensive",
         "System": 1,
         "Manager": 1,
+        "ManagerConfig": 1,
         "Processor": 1,
         "Memory": 1,
         "Storage": 1,
@@ -39,6 +40,12 @@
         "Manager": {
             "InsecureServices": true,
             "LicenseExpiration": true
+        },
+        "ManagerConfig": {
+            "SnmpCommunity": true,
+            "AlertDestination": true,
+            "TlsVersion": true,
+            "CertificateExpiration": true
         },
         "Processor": {
             "Health": true
