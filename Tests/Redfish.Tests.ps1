@@ -24,6 +24,12 @@ Describe 'Redfish data' {
                     License = @(Get-RfLicense -Connection $Connection -Manager $Manager -Vendor $Connection.Vendor)
                     Firmware = @(Get-RfFirmware -Connection $Connection -Vendor $Connection.Vendor)
                     Log = @(Get-RfLog -Connection $Connection -System $System -Manager $Manager)
+                    Account = @(Get-RfAccount -Connection $Connection)
+                    Directory = @(Get-RfDirectory -Connection $Connection)
+                    ManagerNetwork = Get-RfManagerNetwork -Connection $Connection -Manager $Manager -Vendor $Connection.Vendor
+                    Alerting = Get-RfAlerting -Connection $Connection -Manager $Manager -Vendor $Connection.Vendor
+                    Security = Get-RfManagerSecurity -Connection $Connection -Manager $Manager -Vendor $Connection.Vendor
+                    CachedAttributes = @($Connection.Cache.Values | Where-Object { Get-RfValue $_ 'Attributes' }).Count
                     Errors = @($Connection.Errors)
                 }
             } (Join-Path $script:Mockups $Name)
@@ -124,6 +130,64 @@ Describe 'Redfish data' {
         }
     }
 
+    Context 'Configuration of the management controller' {
+        It 'returns accounts and leaves out empty slots' {
+            $Hpe.Account.Count | Should -Be 2
+            $Dell.Account.Count | Should -Be 2
+            $Lenovo.Account.Count | Should -Be 3
+            $Dell.Account[0].Role | Should -Be 'Administrator'
+        }
+        It 'returns network port and session timeout' {
+            $Hpe.ManagerNetwork.PortMode | Should -Be 'Dedicated'
+            $Dell.ManagerNetwork.PortMode | Should -Be 'Dedicated'
+            $Dell.Security.SessionMinutes | Should -Be 30
+        }
+        It 'returns directory servers without unused entries' {
+            ($Lenovo.Directory | Where-Object { $_.Type -eq 'LDAP' }).Servers | Should -Be '192.0.2.1:389'
+        }
+        It 'recognises outdated TLS versions' {
+            $Hpe.Security.WeakTls | Should -Be $true
+            $Dell.Security.WeakTls | Should -Be $false
+        }
+        It 'reads the HTTPS certificate' {
+            $Hpe.Security.Certificate.ValidUntil | Should -Be '2039-06-17 11:33'
+            $Dell.Security.Certificate.ValidUntil | Should -Be '2030-01-01 00:00'
+        }
+        It 'returns no community, no password hash and no webhook path' {
+            foreach ($Data in $Hpe, $Dell, $Lenovo) {
+                $Json = $Data.Account, $Data.Alerting, $Data.Security, $Data.ManagerNetwork, $Data.Directory | ConvertTo-Json -Depth 6
+                $Json | Should -Not -Match 'DUMMY-(Community|Secret|Path)'
+            }
+            $Dell.Alerting.Snmp.CommunitySet | Should -Be $true
+        }
+        It 'removes the iDRAC attributes with the password hashes from the cache' {
+            $Dell.CachedAttributes | Should -Be 0
+        }
+        It 'reads SNMP, e-mail and syslog destinations of iDRAC' {
+            $Result = & $Module {
+                $Read = {
+                    param ($AlertEnable)
+                    $Uri = '/M/Oem/Dell/DellAttributes/iDRAC.Embedded.1'
+                    $Attributes = [PSCustomObject]@{
+                        'IPMILan.1.AlertEnable' = $AlertEnable; 'SNMP.1.AgentEnable' = 'Enabled'; 'SNMP.1.SNMPProtocol' = 'All'; 'SNMP.1.AgentCommunity' = 'public'
+                        'SNMPAlert.1.Destination' = '192.0.2.5'; 'SNMPAlert.1.State' = 'Enabled'; 'EmailAlert.1.Address' = 'ops@example.com'; 'EmailAlert.1.Enable' = 'Enabled'
+                        'SysLog.1.Server1' = '192.0.2.6'; 'SysLog.1.Port' = 514; 'SysLog.1.SysLogEnable' = 'Enabled'
+                    }
+                    $Connection = [PSCustomObject]@{ Mode = 'Folder'; Location = '/none'; ExpandQuery = $null; RequestCount = 0; Errors = (New-Object -TypeName System.Collections.Generic.List[String]); Root = [PSCustomObject]@{}; Cache = @{ $Uri = [PSCustomObject]@{ Attributes = $Attributes } } }
+                    $Manager = '{"@odata.id":"/M","Links":{"Oem":{"Dell":{"DellAttributes":[{"@odata.id":"/M/Oem/Dell/DellAttributes/iDRAC.Embedded.1"}]}}}}' | ConvertFrom-Json
+                    Get-RfAlerting -Connection $Connection -Manager $Manager -Vendor Dell
+                }
+                & $Read 'Enabled'
+                & $Read 'Disabled'
+            }
+            $Result[0].Snmp.CommunityDefault | Should -Be $true
+            ($Result[0].Targets | ForEach-Object { '{0}={1}' -f $_.Type, $_.Destination }) -join ',' | Should -Be 'SnmpTrap=192.0.2.5,Email=ops@example.com,Syslog=192.0.2.6:514'
+            @($Result[0].Targets | Where-Object { $_.Enabled }).Count | Should -Be 3
+            # Without the global switch, iDRAC sends neither traps nor mails.
+            @($Result[1].Targets | Where-Object { $_.Enabled }).Type | Should -Be 'Syslog'
+        }
+    }
+
     Context 'Target' {
         It 'rejects http for remote hosts and credentials in the URL' {
             { & $Module { ConvertFrom-RfTarget -Target 'http://ilo01.example.com' } } | Should -Throw
@@ -143,6 +207,7 @@ Describe 'Redfish data' {
         }
         It 'returns UTC and drops placeholder dates' {
             & $Module { ConvertTo-RfDateTime '2025-02-21T17:57:41-06:00' } | Should -Be '2025-02-21 23:57'
+            & $Module { ConvertTo-RfDateTime '2034-9-26T07:40:00+00:00' } | Should -Be '2034-09-26 07:40'
             & $Module { ConvertTo-RfDateTime '0000-00-00T00:00:00Z' } | Should -BeNullOrEmpty
             & $Module { ConvertTo-RfDateTime '00:00:00Z' } | Should -BeNullOrEmpty
         }

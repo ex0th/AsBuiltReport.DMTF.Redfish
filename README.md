@@ -147,6 +147,7 @@ The levels are defined for all AsBuiltReport modules. This module uses 0, 1 and 
 |---|:---:|---|---|
 | System | 1 | Model, serial number, BIOS, Secure Boot, TPM, health | |
 | Manager | 1 | Firmware, management network, network services, licenses | Disabled network interfaces |
+| ManagerConfig | 1 | Network settings, user accounts, directory services, SNMP, SMTP, alert destinations, TLS, HTTPS certificate | |
 | Processor | 1 | Processors | |
 | Memory | 1 | Memory modules | |
 | Storage | 1 | Controllers, drives, volumes | |
@@ -157,7 +158,7 @@ The levels are defined for all AsBuiltReport modules. This module uses 0, 1 and 
 | Firmware | 1 | Installed firmware versions | |
 | Logs | 1 | Hardware logs with the newest critical and warning entries | |
 
-License keys, audit logs and lifecycle logs are never documented.
+License keys, passwords, password hashes, SNMP communities, audit logs and lifecycle logs are never documented. User names are part of the report; set `ManagerConfig` to 0 to leave them out.
 
 ### Healthcheck
 The **Healthcheck** schema is used to toggle health checks on or off. The checks run with `-EnableHealthCheck`; all findings are listed in the section Health Check Summary.
@@ -173,6 +174,14 @@ The **Healthcheck** schema is used to toggle health checks on or off. The checks
 |---|---|---|---|---|
 | InsecureServices | true / false | true | Telnet or IPMI over LAN is enabled | ![Warning](https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/highlight-swatches/FFF4C7.svg) Warning |
 | LicenseExpiration | true / false | true | A license has expired or expires within 60 days | ![Warning](https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/highlight-swatches/FFF4C7.svg) Warning |
+
+#### ManagerConfig
+| Sub-Schema | Setting | Default | Description | Highlight |
+|---|---|---|---|---|
+| SnmpCommunity | true / false | true | SNMP is enabled with the community public or private | ![Warning](https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/highlight-swatches/FFF4C7.svg) Warning |
+| AlertDestination | true / false | true | The controller sends alerts to no destination | ![Warning](https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/highlight-swatches/FFF4C7.svg) Warning |
+| TlsVersion | true / false | true | The web server accepts TLS 1.0 or 1.1 | ![Warning](https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/highlight-swatches/FFF4C7.svg) Warning |
+| CertificateExpiration | true / false | true | The HTTPS certificate has expired or expires within 60 days | ![Warning](https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/highlight-swatches/FFF4C7.svg) Warning |
 
 #### Processor
 | Sub-Schema | Setting | Default | Description | Highlight |
@@ -233,7 +242,8 @@ Sample reports in Word, HTML and Text format are in the [Samples](Samples) folde
 
 ## <img src="https://raw.githubusercontent.com/AsBuiltReport/.github/main/assets/section-icons/known-issues.svg" alt="" width="24" height="24" align="top"> Known Issues
 - One credential per run. Servers with different credentials need separate runs.
-- BIOS settings, RAID cache batteries and the SNMP configuration are not documented yet.
+- BIOS settings and RAID cache batteries are not documented yet.
+- The controller configuration is complete for iDRAC only. Other controllers show what their Redfish service reports, e.g. no TLS versions on Lenovo XCC.
 - Servers with several systems, such as blade chassis, are not tested.
 
 ## Development

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Template tests for manifest, exported functions, module structure, report configuration and language files; tests also run on Linux
 - Progress messages and localised error messages in every report section
 - README banner in the style of the AsBuiltReport modules
+- Section on the configuration of the management controller: network settings, user accounts, directory services, SNMP, SMTP, alert destinations, TLS and HTTPS certificate, with health checks for default SNMP communities, missing alert destinations, outdated TLS versions and expiring certificates
 
 ### Changed
 

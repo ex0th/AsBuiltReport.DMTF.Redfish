@@ -106,6 +106,7 @@
                     }
                     Get-AbrRfSystem
                     Get-AbrRfManager
+                    Get-AbrRfManagerConfig
                     Get-AbrRfProcessor
                     Get-AbrRfMemory
                     Get-AbrRfStorage

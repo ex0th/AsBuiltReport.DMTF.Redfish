@@ -35,7 +35,7 @@ Contoso
 
 
 Author:  : Test
-Date:    : Tuesday, 22 December 2026
+Date:    : Wednesday, 23 December 2026
 Version: : 1.0
 ________________________________________________________________________________________________________________________
 
@@ -49,25 +49,33 @@ Table of Contents
 1.2.1     Management Network
 1.2.2     Network Services
 1.2.3     Licenses
-1.3      Processors
-1.4      Memory
-1.5      Storage
-1.5.1     Storage Controllers
-1.5.2     Physical Drives
-1.5.3     Volumes
-1.6      Network Adapters
-1.6.1     Adapters
-1.6.2     Ports
-1.7      PCIe Devices
-1.8      Power
-1.8.1     Power Supplies
-1.9      Cooling
-1.9.1     Fans
-1.9.2     Temperatures
-1.10     Firmware
-1.11     Hardware Logs
-1.11.1    Critical and Warning Events
-1.12     Health Check Summary
+1.3      Management Controller Configuration
+1.3.1     Network Settings
+1.3.2     User Accounts
+1.3.3     Directory Services
+1.3.4     SNMP
+1.3.5     E-Mail (SMTP)
+1.3.6     Alert Destinations
+1.3.7     Security
+1.4      Processors
+1.5      Memory
+1.6      Storage
+1.6.1     Storage Controllers
+1.6.2     Physical Drives
+1.6.3     Volumes
+1.7      Network Adapters
+1.7.1     Adapters
+1.7.2     Ports
+1.8      PCIe Devices
+1.9      Power
+1.9.1     Power Supplies
+1.10     Cooling
+1.10.1    Fans
+1.10.2    Temperatures
+1.11     Firmware
+1.12     Hardware Logs
+1.12.1    Critical and Warning Events
+1.13     Health Check Summary
 
                                                                                                                                                                                                                                           Page 2
 ________________________________________________________________________________________________________________________
@@ -156,7 +164,83 @@ iLO Advanced Perpetual --
 Table 5 - Licenses - HPE-iLO5
 
 
-1.3 Processors
+1.3 Management Controller Configuration
+------------------------------------------------------------------------------------------------------------------------
+The following tables document the settings of the management controller of HPE-iLO5. Passwords, keys and SNMP communities are not part of the report.
+
+1.3.1 Network Settings
+------------------------------------------------------------------------------------------------------------------------
+Network Port   : Dedicated
+Link Speed     : 1000 Mbit/s, full duplex
+IPv6 Addresses : ::1/64
+IPv6 Gateway   : ::1
+Time Zone      : UTC
+
+Table 6 - Network Settings - HPE-iLO5
+
+
+1.3.2 User Accounts
+------------------------------------------------------------------------------------------------------------------------
+ID User Name  Role          Enabled Locked Password Expires
+-- ---------  ----          ------- ------ ----------------
+1  DUMMY-User Administrator Yes     --     --
+2  DUMMY-User Administrator Yes     --     --
+
+Table 7 - User Accounts - HPE-iLO5
+
+
+1.3.3 Directory Services
+------------------------------------------------------------------------------------------------------------------------
+Type             Enabled Servers Base DN
+----             ------- ------- -------
+Active Directory No      --      --
+LDAP             No      --      --
+
+Table 8 - Directory Services - HPE-iLO5
+
+
+1.3.4 SNMP
+------------------------------------------------------------------------------------------------------------------------
+Enabled   : Yes
+Versions  : SNMPv1
+Port      : 161
+Community : Configured
+Trap Port : 162
+
+Table 9 - SNMP - HPE-iLO5
+
+
+1.3.5 E-Mail (SMTP)
+------------------------------------------------------------------------------------------------------------------------
+No SMTP server is configured.
+
+1.3.6 Alert Destinations
+------------------------------------------------------------------------------------------------------------------------
+Type          Destination                        Enabled
+----          -----------                        -------
+Redfish event https://dummy.example.invalid:8181 Yes
+
+Table 10 - Alert Destinations - HPE-iLO5
+
+
+1.3.7 Security
+------------------------------------------------------------------------------------------------------------------------
+TLS Versions            : TLS 1.0, TLS 1.1, TLS 1.2, TLS 1.3
+Minimum Password Length : 8
+Web Session Timeout     : 30 min
+Security State          : Production
+HTTPS Certificate       : DUMMY-HostName
+Certificate Issuer      : Default Issuer (Do not trust)
+Certificate Valid Until : 2039-06-17
+
+Table 11 - Security - HPE-iLO5
+
+Health Check:
+
+The web server of the management controller accepts outdated TLS versions: TLS 1.0, TLS 1.1, TLS 1.2, TLS 1.3. Allow TLS 1.2 or later only.
+
+
+1.4 Processors
 ------------------------------------------------------------------------------------------------------------------------
 The following table lists the processors of HPE-iLO5.
 
@@ -165,10 +249,10 @@ Socket Type Model                                    Cores Threads Max. MHz Stat
 Proc 1 CPU  Intel(R) Xeon(R) Gold 6138 CPU @ 2.00GHz 20    40      4000     OK
 Proc 2 CPU  Intel(R) Xeon(R) Gold 6138 CPU @ 2.00GHz 20    40      4000     OK
 
-Table 6 - Processors - HPE-iLO5
+Table 12 - Processors - HPE-iLO5
 
 
-1.4 Memory
+1.5 Memory
 ------------------------------------------------------------------------------------------------------------------------
 HPE-iLO5 has 16 memory modules in 24 slots with 512 GiB in total.
 
@@ -191,24 +275,24 @@ PROC 2 DIMM 8  32 GiB   DDR4 RDIMM 2666 HPE          36ASF4G72PZ-2G6D1 DUMMY-Ser
 PROC 2 DIMM 9  32 GiB   DDR4 RDIMM 2666 HPE          M393A4K40CB2-CTD  DUMMY-SerialNumber-19 OK
 PROC 2 DIMM 10 32 GiB   DDR4 RDIMM 2666 HPE          36ASF4G72PZ-2G6D1 DUMMY-SerialNumber-9  OK
 
-Table 7 - Memory - HPE-iLO5
+Table 13 - Memory - HPE-iLO5
 
 
-1.5 Storage
+1.6 Storage
 ------------------------------------------------------------------------------------------------------------------------
 The following tables document the local storage of HPE-iLO5.
 
 
-1.5.1 Storage Controllers
+1.6.1 Storage Controllers
 ------------------------------------------------------------------------------------------------------------------------
 Controller                       Location Firmware Cache    Serial Number        Drives Status
 ----------                       -------- -------- -----    -------------        ------ ------
 HPE Smart Array P408i-a SR Gen10 Slot 0   1.04     2048 MiB DUMMY-SerialNumber-6 4      OK
 
-Table 8 - Storage Controllers - HPE-iLO5
+Table 14 - Storage Controllers - HPE-iLO5
 
 
-1.5.2 Physical Drives
+1.6.2 Physical Drives
 ------------------------------------------------------------------------------------------------------------------------
 Bay    Model         Capacity Media    Firmware Serial Number         Life Left Status
 ---    -----         -------- -----    -------- -------------         --------- ------
@@ -217,25 +301,25 @@ Bay    Model         Capacity Media    Firmware Serial Number         Life Left 
 1I:3:2 VK001920GWCFH 1.92 TB  SATA SSD HPG3     DUMMY-SerialNumber-29 --        OK
 1I:3:1 VK001920GWCFH 1.92 TB  SATA SSD HPG3     DUMMY-SerialNumber-28 --        OK
 
-Table 9 - Physical Drives - HPE-iLO5
+Table 15 - Physical Drives - HPE-iLO5
 
 
-1.5.3 Volumes
+1.6.3 Volumes
 ------------------------------------------------------------------------------------------------------------------------
 Volume                 RAID   Capacity Drives         Status
 ------                 ----   -------- ------         ------
 DUMMY-LogicalDriveName RAID 1 240 GB   1I:3:4, 1I:3:3 OK
 DUMMY-LogicalDriveName RAID 1 1.92 TB  1I:3:2, 1I:3:1 OK
 
-Table 10 - Volumes - HPE-iLO5
+Table 16 - Volumes - HPE-iLO5
 
 
-1.6 Network Adapters
+1.7 Network Adapters
 ------------------------------------------------------------------------------------------------------------------------
 The following tables document the network adapters of HPE-iLO5.
 
 
-1.6.1 Adapters
+1.7.1 Adapters
 ------------------------------------------------------------------------------------------------------------------------
 Adapter                                    Location      Firmware   Serial Number        Ports Status
 -------                                    --------      --------   -------------        ----- ------
@@ -243,10 +327,10 @@ HPE Eth 10Gb 2p 562T Adptr                 PCI-E Slot 1  10.55.3    DUMMY-Serial
 HPE Eth 10/25Gb 2p DUMMY-ID-27 Adptr       Embedded ALOM 14.32.1010 DUMMY-SerialNumber-7 2     --
 HPE Ethernet 1Gb 4-port 331i Adapter - NIC Embedded LOM  20.30.41   DUMMY-SerialNumber-5 4     --
 
-Table 11 - Adapters - HPE-iLO5
+Table 17 - Adapters - HPE-iLO5
 
 
-1.6.2 Ports
+1.7.2 Ports
 ------------------------------------------------------------------------------------------------------------------------
 Location      Port MAC Address / WWN Link Speed     Switch (LLDP)     Switch Port
 --------      ---- ----------------- ---- -----     -------------     -----------
@@ -259,10 +343,10 @@ Embedded LOM  2    00:1B:44:AA:00:07 --   --        --                --
 Embedded LOM  3    00:1B:44:AA:00:08 --   --        --                --
 Embedded LOM  4    00:1B:44:AA:00:09 --   --        --                --
 
-Table 12 - Ports - HPE-iLO5
+Table 18 - Ports - HPE-iLO5
 
 
-1.7 PCIe Devices
+1.8 PCIe Devices
 ------------------------------------------------------------------------------------------------------------------------
 The following table lists the PCIe devices of HPE-iLO5.
 
@@ -273,10 +357,10 @@ HPE Eth 10/25Gb 2p DUMMY-ID-27 Adptr       --   HPE          817747-001 14.32.10
 HPE Smart Array P408i-a SR Gen10           --   --           804334-001 1.04
 HPE Eth 10Gb 2p 562T Adptr                 --   HPE          817736-001 10.55.3
 
-Table 13 - PCIe Devices - HPE-iLO5
+Table 19 - PCIe Devices - HPE-iLO5
 
 
-1.8 Power
+1.9 Power
 ------------------------------------------------------------------------------------------------------------------------
 The following tables document the power supplies and the power consumption of HPE-iLO5.
 
@@ -286,25 +370,25 @@ Current Consumption : 314 W
 Average Consumption : 313 W
 Maximum Consumption : 318 W
 
-Table 14 - Power - HPE-iLO5
+Table 20 - Power - HPE-iLO5
 
 
-1.8.1 Power Supplies
+1.9.1 Power Supplies
 ------------------------------------------------------------------------------------------------------------------------
 Name  Model            Part Number Serial Number        Firmware Capacity Output Status
 ----  -----            ----------- -------------        -------- -------- ------ ------
 PSU 1 LTEON 865414-B21 866730-001  DUMMY-SerialNumber-3 1.00     800 W    152 W  OK
 PSU 2 LTEON 865414-B21 866730-001  DUMMY-SerialNumber-4 1.00     800 W    162 W  OK
 
-Table 15 - Power Supplies - HPE-iLO5
+Table 21 - Power Supplies - HPE-iLO5
 
 
-1.9 Cooling
+1.10 Cooling
 ------------------------------------------------------------------------------------------------------------------------
 The following tables document the fans and temperatures of HPE-iLO5.
 
 
-1.9.1 Fans
+1.10.1 Fans
 ------------------------------------------------------------------------------------------------------------------------
 Fan   Speed Status
 ---   ----- ------
@@ -315,10 +399,10 @@ Fan 4 20 %  OK
 Fan 5 20 %  OK
 Fan 6 20 %  OK
 
-Table 16 - Fans - HPE-iLO5
+Table 22 - Fans - HPE-iLO5
 
 
-1.9.2 Temperatures
+1.10.2 Temperatures
 ------------------------------------------------------------------------------------------------------------------------
 Sensor           Reading Warning At Critical At Status
 ------           ------- ---------- ----------- ------
@@ -331,10 +415,10 @@ Sensor           Reading Warning At Critical At Status
 96-CPU 1 PkgTmp  60 ?C   --         --          OK
 97-CPU 2 PkgTmp  61 ?C   --         --          OK
 
-Table 17 - Temperatures - HPE-iLO5
+Table 23 - Temperatures - HPE-iLO5
 
 
-1.10 Firmware
+1.11 Firmware
 ------------------------------------------------------------------------------------------------------------------------
 The following table lists the installed firmware versions of HPE-iLO5.
 
@@ -363,10 +447,10 @@ Server Platform Services (SPS) Firmware    System Board        4.1.5.2
 System Programmable Logic Device           System Board        0x2A
 System ROM                                 System Board        U30 v3.30 (07/31/2024)
 
-Table 18 - Firmware - HPE-iLO5
+Table 24 - Firmware - HPE-iLO5
 
 
-1.11 Hardware Logs
+1.12 Hardware Logs
 ------------------------------------------------------------------------------------------------------------------------
 The following table summarises the hardware logs of HPE-iLO5.
 
@@ -374,10 +458,10 @@ Log Entries Critical Warning
 --- ------- -------- -------
 IML 8       2        3
 
-Table 19 - Hardware Logs - HPE-iLO5
+Table 25 - Hardware Logs - HPE-iLO5
 
 
-1.11.1 Critical and Warning Events
+1.12.1 Critical and Warning Events
 ------------------------------------------------------------------------------------------------------------------------
 The newest 20 critical and warning events of each log (UTC).
 
@@ -389,23 +473,24 @@ IML 2000-08-14 17:25 Critical Non-Volatile Memory Corruption Detected. Configura
 IML --               Warning  Invalid Server Serial Number and Product ID - The Serial Number and/or Product ID have been corrupted or lost.                               No
 IML --               Critical One-button secure erase completed. User data erase status: Completed With Error.  System settings erase status: Completed Successfully.      No
 
-Table 20 - Critical and Warning Events - HPE-iLO5
+Table 26 - Critical and Warning Events - HPE-iLO5
 
 Health Check:
 
-Critical events in the hardware logs that are not marked as repaired: 2. Check whether these events are still relevant.
+Critical events in the hardware logs that are not marked as repaired: 2, the newest from 2000-08-14 17:25 (UTC). Check whether these events are still relevant.
 
 
-1.12 Health Check Summary
+1.13 Health Check Summary
 ------------------------------------------------------------------------------------------------------------------------
-The health checks of HPE-iLO5 have 2 findings.
+The health checks of HPE-iLO5 have 3 findings.
 
-Area            Severity Finding                                                                  Recommendation
-----            -------- -------                                                                  --------------
-System Overview Warning  Secure Boot is disabled.                                                 Enable Secure Boot if the operating system supports it.
-Hardware Logs   Warning  Critical events in the hardware logs that are not marked as repaired: 2. Check whether these events are still relevant.
+Area            Severity Finding                                                                                                          Recommendation
+----            -------- -------                                                                                                          --------------
+System Overview Warning  Secure Boot is disabled.                                                                                         Enable Secure Boot if the operating system supports it.
+Security        Warning  The web server of the management controller accepts outdated TLS versions: TLS 1.0, TLS 1.1, TLS 1.2, TLS 1.3.   Allow TLS 1.2 or later only.
+Hardware Logs   Warning  Critical events in the hardware logs that are not marked as repaired: 2, the newest from 2000-08-14 17:25 (UTC). Check whether these events are still relevant.
 
-Table 21 - Health Check Summary - HPE-iLO5
+Table 27 - Health Check Summary - HPE-iLO5
 
 
                                                                                                                                                                                                                                           Page 3
